@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JustUs 💫</title>
+<!-- PWA / Add to Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JustUs">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="JustUs">
+<meta name="theme-color" content="#04000a">
+<meta name="description" content="A private universe for two 💫">
+<link rel="manifest" href="manifest.json">
+<script src="https://unpkg.com/peerjs@1/dist/peerjs.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg1:#04000a;--bg2:#120022;
+  --rose:#ff6b9d;--rose2:#ff3d6b;--violet:#c77dff;--violet2:#a855f7;
+  --gold:#ffd166;--teal:#72efdd;
+  --text:#f0e6ff;--dim:rgba(240,230,255,.45);--faint:rgba(240,230,255,.18);
+  --card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.08);
+  --border:rgba(199,125,255,.15);--border2:rgba(255,107,157,.2);
+  --ease:cubic-bezier(.4,0,.2,1)
+}
+html,body{height:100%;height:100dvh;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg1);color:var(--text)}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.7rem 1.4rem;border-radius:50px;border:none;cursor:pointer;font-size:.9rem;font-weight:600;transition:all .2s var(--ease);user-select:none;font-family:inherit}
+.btn-p{background:linear-gradient(135deg,var(--rose),var(--violet));color:#fff;box-shadow:0 4px 20px rgba(255,107,157,.35)}
+.btn-p:active{transform:scale(.96)}
+.btn-g{background:var(--card2);border:1px solid var(--border);color:var(--text)}
+.btn-g:active{transform:scale(.96)}
+input,textarea{width:100%;padding:.7rem 1rem;background:var(--card2);border:1px solid var(--border);border-radius:14px;color:var(--text);font-size:16px;outline:none;transition:border .2s;font-family:inherit}
+input:focus,textarea:focus{border-color:var(--rose)}
+input[type=date]{color-scheme:dark}
+/* Stars */
+#sb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.st{position:absolute;border-radius:50%;background:#fff;animation:twk linear infinite}
+@keyframes twk{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.7;transform:scale(1.4)}}
+/* Toast */
+#toast{position:fixed;top:max(1rem,env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-80px);background:rgba(20,0,35,.97);border:1px solid var(--border);border-radius:50px;padding:.55rem 1.2rem;font-size:.82rem;z-index:9999;transition:transform .3s var(--ease);white-space:nowrap;backdrop-filter:blur(20px);pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+/* SETUP */
+#setup{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1.5rem;padding-top:calc(1.5rem + env(safe-area-inset-top));padding-bottom:calc(1.5rem + env(safe-area-inset-bottom));overflow-y:auto}
+.sc{background:rgba(18,0,30,.8);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid var(--border);border-radius:28px;padding:2rem 1.8rem;width:100%;max-width:370px}
+.logo{text-align:center;font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--rose),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.2rem}
+.tagline{text-align:center;color:var(--dim);font-size:.8rem;margin-bottom:2rem;letter-spacing:.06em}
+.lbl{font-size:.74rem;font-weight:500;color:var(--dim);margin-bottom:.3rem;display:block}
+.field{margin-bottom:.9rem}
+.setup-btns{display:flex;flex-direction:column;gap:.75rem;margin-top:1.4rem}
+.sk-box{background:var(--card2);border:1px dashed var(--border2);border-radius:14px;padding:1.2rem;text-align:center;margin:1rem 0}
+.sk-val{font-size:2rem;font-weight:900;letter-spacing:.25em;background:linear-gradient(90deg,var(--gold),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sk-hint{font-size:.72rem;color:var(--dim);margin-top:.35rem}
+.back-link{text-align:center;margin-top:.8rem}
+.back-link button{background:none;border:none;color:var(--dim);font-size:.78rem;cursor:pointer;text-decoration:underline}
+.wait-row{display:flex;align-items:center;gap:.5rem;justify-content:center;color:var(--dim);font-size:.78rem;margin-top:.7rem}
+.pdot{width:8px;height:8px;border-radius:50%;background:var(--rose);animation:pdot 1.2s ease-in-out infinite}
+@keyframes pdot{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.6);opacity:1}}
+/* APP SHELL */
+#app{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;height:100dvh}
+/* Header */
+#hdr{display:flex;align-items:center;justify-content:space-between;padding:calc(.55rem + env(safe-area-inset-top)) 1rem .55rem;background:rgba(4,0,10,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-shrink:0;z-index:50;gap:.5rem}
+#appTitle{font-weight:900;font-size:1rem;background:linear-gradient(90deg,var(--rose),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;flex-shrink:0}
+#pStatus{display:flex;align-items:center;gap:.45rem;flex:1;justify-content:center;min-width:0}
+#pHeart{font-size:.95rem}
+#pHeart.beat{animation:hb .85s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.4)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+#pName{font-size:.83rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pSub{font-size:.68rem;color:var(--dim)}
+#hdrBtns{display:flex;align-items:center;gap:.3rem;flex-shrink:0}
+.hb{background:none;border:none;color:var(--text);font-size:1.05rem;cursor:pointer;padding:.3rem;border-radius:8px;transition:background .15s}
+.hb:active{background:var(--card2)}
+/* Tabs */
+#tc{flex:1;overflow:hidden;position:relative}
+.tp{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:1rem;padding-bottom:calc(5rem + env(safe-area-inset-bottom));opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.tp.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+/* Bottom Nav */
+#nav{display:flex;border-top:1px solid var(--border);background:rgba(4,0,10,.93);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding-bottom:env(safe-area-inset-bottom);flex-shrink:0;z-index:50}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem .3rem;background:none;border:none;cursor:pointer;color:var(--dim);transition:color .2s;position:relative}
+.nb.on{color:var(--rose)}
+.nb .ni{font-size:1.2rem;transition:transform .2s var(--ease)}
+.nb.on .ni{transform:scale(1.15)}
+.nb .nl{font-size:.6rem;font-weight:500}
+.nbadge{position:absolute;top:.3rem;right:calc(50% - 1rem);background:var(--rose);color:#fff;font-size:.55rem;font-weight:700;min-width:15px;height:15px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+/* ── HOME TAB ── */
+#tHome{display:flex;flex-direction:column;align-items:center;gap:1.3rem;padding-top:1.2rem}
+.presence{display:flex;gap:2.5rem;align-items:center;justify-content:center;padding:1rem}
+.porb{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.orb-ring{width:78px;height:78px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center}
+.orb-ring::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;transition:border-color .5s,box-shadow .5s}
+.orb-ring.on::before{border-color:var(--rose);box-shadow:0 0 22px rgba(255,107,157,.55),0 0 44px rgba(255,107,157,.2);animation:og 2s ease-in-out infinite}
+@keyframes og{0%,100%{box-shadow:0 0 22px rgba(255,107,157,.55),0 0 44px rgba(255,107,157,.2)}50%{box-shadow:0 0 32px rgba(255,107,157,.85),0 0 64px rgba(255,107,157,.4)}}
+.orb-av{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,rgba(255,107,157,.25),rgba(199,125,255,.25));border:2px solid var(--border2);transition:background .5s}
+.orb-name{font-size:.75rem;font-weight:600;color:var(--dim)}
+.orb-mood{font-size:.68rem;color:var(--faint);margin-top:-.15rem}
+.pcon{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+#hbDisp{font-size:1.8rem}
+#hbDisp.beat{animation:hb .85s ease-in-out infinite}
+.cline{width:2px;height:28px;background:linear-gradient(180deg,transparent,var(--border2),transparent)}
+/* Mood */
+.sec{width:100%}
+.sec-t{font-size:.68rem;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.65rem}
+.mood-grid{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.mc{display:flex;flex-direction:column;align-items:center;gap:.18rem;padding:.45rem .55rem;background:var(--card);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s;min-width:52px}
+.mc:active{transform:scale(.93)}
+.mc.sel{background:rgba(255,107,157,.12);border-color:var(--rose)}
+.mc .me{font-size:1.25rem}
+.mc .mn{font-size:.56rem;color:var(--dim)}
+/* Actions */
+.hacts{display:flex;gap:.9rem;justify-content:center;width:100%}
+.abt{display:flex;flex-direction:column;align-items:center;gap:.35rem;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:.9rem 1.3rem;cursor:pointer;transition:all .2s var(--ease);user-select:none}
+.abt:active{transform:scale(.94);background:var(--card2)}
+.abt .ai{font-size:1.5rem}
+.abt .al{font-size:.68rem;color:var(--dim);font-weight:500}
+/* Nudge animation */
+.nud-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:200;pointer-events:none}
+.nud-h{font-size:5rem;animation:nf 1.6s ease forwards}
+@keyframes nf{0%{transform:scale(0);opacity:0}20%{transform:scale(1.4);opacity:1}65%{transform:scale(1);opacity:.9}100%{transform:scale(.7) translateY(-80px);opacity:0}}
+/* Stats */
+.stats{display:flex;width:100%;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.sv{flex:1;display:flex;flex-direction:column;align-items:center;padding:.8rem .4rem;gap:.18rem}
+.sv+.sv{border-left:1px solid var(--border)}
+.sn{font-size:1.05rem;font-weight:800;background:linear-gradient(90deg,var(--rose),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sl{font-size:.58rem;color:var(--dim)}
+/* ── CHAT TAB ── */
+#tChat{padding:0;display:flex;flex-direction:column;height:100%}
+#msgs{flex:1;overflow-y:auto;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.1rem}
+.dsep{text-align:center;font-size:.65rem;color:var(--faint);background:rgba(199,125,255,.07);border-radius:20px;padding:.18rem .75rem;margin:.5rem auto}
+.smsg{text-align:center;font-size:.68rem;color:var(--faint);font-style:italic;margin:.25rem 0}
+.mw{display:flex;flex-direction:column}
+.mw.me{align-items:flex-end}
+.mw.them{align-items:flex-start}
+.bbl{max-width:min(72%,300px);padding:.5rem .8rem;border-radius:18px;font-size:.87rem;line-height:1.45;position:relative;word-break:break-word}
+.bbl.me{background:linear-gradient(135deg,rgba(255,107,157,.22),rgba(199,125,255,.18));border:1px solid rgba(255,107,157,.18);border-bottom-right-radius:4px}
+.bbl.them{background:var(--card2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.bbl .sn2{font-size:.65rem;font-weight:600;color:var(--rose);margin-bottom:.18rem}
+.bbl .ts{font-size:.58rem;color:var(--faint);margin-top:.22rem;display:flex;align-items:center;gap:.2rem;justify-content:flex-end}
+.tick{font-size:.65rem}.tick[data-s=read]{color:var(--rose)}
+.rctx{font-size:.68rem;color:var(--dim);border-left:2px solid var(--rose);padding-left:.45rem;margin-bottom:.25rem;opacity:.7}
+.edit-tag{font-size:.58rem;color:var(--faint);font-style:italic;margin-left:.3rem}
+.react-tag{font-size:.88rem;margin-top:.15rem;display:inline-block}
+/* Voice */
+.vbbl{display:flex;align-items:center;gap:.55rem;padding:.4rem .65rem}
+.vplay{width:28px;height:28px;border-radius:50%;background:var(--rose);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff;flex-shrink:0}
+.vbar{flex:1;height:3px;background:rgba(255,107,157,.25);border-radius:2px;overflow:hidden}
+.vbar-f{height:100%;background:var(--rose);border-radius:2px;animation:va .8s ease-in-out infinite alternate}
+@keyframes va{0%{opacity:.4;width:20%}100%{opacity:1;width:100%}}
+.vdur{font-size:.65rem;color:var(--dim)}
+/* Typing */
+.tydots{display:flex;align-items:center;gap:4px;padding:.5rem .8rem}
+.td{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:td 1.2s ease-in-out infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+/* Input area */
+#cia{padding:.6rem .75rem;padding-bottom:calc(.6rem + env(safe-area-inset-bottom));background:rgba(4,0,10,.92);border-top:1px solid var(--border);flex-shrink:0;position:relative}
+#rbanner{display:flex;align-items:center;gap:.45rem;padding:.35rem .55rem;background:rgba(255,107,157,.07);border-radius:10px;margin-bottom:.4rem;font-size:.7rem;color:var(--dim)}
+#rbanner .rt{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#rbanner button{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.85rem;padding:0}
+#crow{display:flex;align-items:flex-end;gap:.45rem}
+#ci{flex:1;min-height:40px;max-height:96px;padding:.5rem .72rem;background:var(--card2);border:1px solid var(--border);border-radius:22px;color:var(--text);font-size:16px;outline:none;resize:none;overflow-y:auto;line-height:1.4;font-family:inherit;transition:border .2s}
+#ci:focus{border-color:rgba(255,107,157,.4)}
+.cab{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;flex-shrink:0}
+.cab-g{background:var(--card2);color:var(--text)}
+.cab-s{background:linear-gradient(135deg,var(--rose),var(--violet));color:#fff;box-shadow:0 2px 12px rgba(255,107,157,.35)}
+.cab:active{transform:scale(.9)}
+/* Emoji picker */
+#ep{position:absolute;bottom:100%;left:0;right:0;background:rgba(8,0,18,.97);border-top:1px solid var(--border);backdrop-filter:blur(20px);max-height:255px;display:none;flex-direction:column;z-index:100}
+#ep.open{display:flex}
+.ecats{display:flex;border-bottom:1px solid var(--border)}
+.ecat{flex:1;padding:.5rem;text-align:center;font-size:1.05rem;cursor:pointer;border-bottom:2px solid transparent;transition:border-color .2s}
+.ecat.on{border-bottom-color:var(--rose)}
+.egrid{flex:1;overflow-y:auto;display:flex;flex-wrap:wrap;padding:.45rem;gap:2px;align-content:flex-start}
+.ei{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;cursor:pointer;border-radius:8px;transition:background .15s}
+.ei:active{background:var(--card2)}
+.ei.stk{font-size:.65rem;padding:0 .3rem;width:auto;height:34px;background:var(--card);border-radius:8px;white-space:nowrap;color:var(--text)}
+/* React popup */
+.rpop{position:absolute;bottom:calc(100% + 6px);background:rgba(18,0,26,.97);border:1px solid var(--border);border-radius:22px;padding:.35rem;display:flex;gap:.2rem;z-index:10}
+.rpop.me{right:0}.rpop.them{left:0}
+.ri{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;cursor:pointer;border-radius:50%;transition:background .15s}
+.ri:active{background:var(--card2)}
+/* ── MEMORIES TAB ── */
+#tMem{display:flex;flex-direction:column;gap:1.4rem}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.stl{font-size:.88rem;font-weight:700;background:linear-gradient(90deg,var(--rose),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.addb{width:30px;height:30px;border-radius:50%;border:1px dashed var(--rose);background:none;color:var(--rose);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.addb:active{background:rgba(255,107,157,.1)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s}
+.mcard:active{transform:scale(.96)}
+.mcard .mph{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.mcard .mpph{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2rem;background:rgba(199,125,255,.07)}
+.mcard .mb{padding:.5rem}
+.mcard .mt{font-size:.76rem;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mcard .md{font-size:.62rem;color:var(--dim);margin-top:.1rem}
+.nop{text-align:center;padding:2rem;color:var(--faint);font-size:.8rem;grid-column:span 2}
+/* Promises */
+.plist{display:flex;flex-direction:column;gap:.45rem}
+.pi{display:flex;align-items:center;gap:.65rem;padding:.7rem .85rem;background:var(--card);border:1px solid var(--border);border-radius:14px;transition:opacity .3s}
+.pi.kept{opacity:.5}
+.pck{width:22px;height:22px;border-radius:50%;border:2px solid var(--rose);background:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#fff;transition:all .2s}
+.pi.kept .pck{background:var(--rose);border-color:var(--rose)}
+.ptxt{flex:1;font-size:.83rem}
+.pi.kept .ptxt{text-decoration:line-through;color:var(--dim)}
+.pdel{background:none;border:none;color:var(--faint);cursor:pointer;font-size:.82rem;padding:.2rem}
+.nop2{text-align:center;padding:1.2rem;color:var(--faint);font-size:.8rem}
+/* Countdowns */
+.cdlist{display:flex;flex-direction:column;gap:.45rem}
+.cdi{display:flex;align-items:center;gap:.7rem;padding:.8rem;background:var(--card);border:1px solid var(--border);border-radius:14px}
+.cdd{display:flex;flex-direction:column;align-items:center;min-width:48px}
+.cdn{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.cdu{font-size:.58rem;color:var(--dim)}
+.cdi-info{flex:1}
+.cdi-name{font-size:.83rem;font-weight:600}
+.cdi-date{font-size:.65rem;color:var(--dim);margin-top:.08rem}
+.cddel{background:none;border:none;color:var(--faint);cursor:pointer;font-size:.82rem}
+/* ── SPACE TAB ── */
+#tSpace{display:flex;flex-direction:column;gap:1.4rem}
+/* Daily Q */
+.dqc{background:linear-gradient(135deg,rgba(255,107,157,.1),rgba(199,125,255,.1));border:1px solid rgba(255,107,157,.2);border-radius:20px;padding:1.1rem}
+.dqt{font-size:.68rem;font-weight:600;color:var(--rose);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.dqq{font-size:.9rem;font-weight:600;line-height:1.5;margin-bottom:.85rem}
+.dqa{display:flex;gap:.45rem;margin-bottom:.5rem}
+.dqa textarea{min-height:60px;flex:1;border-radius:14px;padding:.55rem .75rem;font-size:15px;resize:none}
+.dqpa{font-size:.78rem;color:var(--dim);background:var(--card);border-radius:10px;padding:.45rem .65rem}
+.dqpl{font-size:.62rem;color:var(--rose);font-weight:600;display:block;margin-bottom:.1rem}
+/* Song */
+.songc{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:.9rem 1rem}
+.songd{display:flex;align-items:center;gap:.85rem}
+.songi{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,rgba(255,107,157,.3),rgba(199,125,255,.3));display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.song-info{flex:1;min-width:0}
+.song-t{font-size:.9rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-a{font-size:.72rem;color:var(--dim);margin-top:.08rem}
+.song-edit{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.82rem}
+.nosong{color:var(--dim);font-size:.82rem;text-align:center;padding:.4rem;cursor:pointer}
+/* Together */
+.tgc{background:linear-gradient(135deg,rgba(255,209,102,.07),rgba(255,107,157,.07));border:1px solid rgba(255,209,102,.14);border-radius:18px;padding:1.2rem;text-align:center}
+.tgd{font-size:2.8rem;font-weight:900;background:linear-gradient(90deg,var(--gold),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.tgl{font-size:.76rem;color:var(--dim);margin-top:.18rem}
+.tgdate{font-size:.65rem;color:var(--faint);margin-top:.25rem;cursor:pointer}
+/* ── CALL ── */
+#call{position:fixed;inset:0;z-index:150;background:#000;display:flex;flex-direction:column}
+#call.hidden{display:none!important}
+#remV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1}
+#callBg{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at center,#1a002a 0%,#04000a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+#callBgAv{font-size:4.5rem;animation:hb .85s ease-in-out infinite}
+#callBgName{font-size:1.1rem;font-weight:700;color:rgba(255,255,255,.7)}
+#ssInd{position:absolute;top:0;left:0;right:0;z-index:20;background:rgba(255,59,48,.18);border-bottom:1px solid rgba(255,59,48,.35);text-align:center;font-size:.7rem;color:#ff8a8a;padding:.3rem;padding-top:calc(.3rem + env(safe-area-inset-top))}
+#callTop{position:relative;z-index:10;display:flex;align-items:center;padding:calc(.7rem + env(safe-area-inset-top)) 1rem .7rem;background:linear-gradient(180deg,rgba(0,0,0,.65) 0%,transparent 100%)}
+.ctop-center{flex:1;text-align:center}
+.ctop-name{font-size:1.1rem;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ctop-sub{font-size:.7rem;color:rgba(255,255,255,.62);margin-top:.1rem}
+.ctop-timer{font-size:.78rem;color:#fff;font-variant-numeric:tabular-nums;margin-top:.1rem}
+.ctop-btn{background:rgba(255,255,255,.12);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;backdrop-filter:blur(8px)}
+.ctop-qual{font-size:.65rem;color:#4cd964;width:36px;text-align:right}
+#callSpacer{flex:1;position:relative;z-index:1}
+#locVWrap{position:absolute;bottom:170px;right:16px;z-index:15;width:90px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:2px solid rgba(255,107,157,.45);box-shadow:0 4px 20px rgba(0,0,0,.55);touch-action:none}
+#locV{width:100%;height:100%;object-fit:cover;background:#111}
+#callControls{position:relative;z-index:10;padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.75) 0%,transparent 100%);display:flex;flex-direction:column;align-items:center;gap:.65rem}
+.cc-row{display:flex;gap:.8rem;justify-content:center}
+.cc-row-main{display:flex;gap:1.4rem;align-items:center;justify-content:center}
+.cbtn{display:flex;flex-direction:column;align-items:center;gap:.25rem;background:rgba(255,255,255,.12);border:none;cursor:pointer;border-radius:14px;padding:.55rem .65rem;color:#fff;transition:all .2s;min-width:58px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:inherit}
+.cbtn:active{transform:scale(.88)}
+.cbtn.end{background:#ff3b30;border-radius:50%;width:64px;height:64px;min-width:0;padding:0;justify-content:center;box-shadow:0 4px 20px rgba(255,59,48,.5)}
+.cbtn.muted,.cbtn.cam-off{background:rgba(255,59,48,.4)}
+.cbtn.actv{background:rgba(255,107,157,.35)}
+.cbi{font-size:1.2rem;line-height:1}
+.cbtn.end .cbi{font-size:1.5rem}
+.cbl{font-size:.54rem;color:rgba(255,255,255,.68)}
+.cbtn.end .cbl{display:none}
+/* Mini call */
+#callMini{position:fixed;z-index:149;width:115px;border-radius:18px;overflow:hidden;border:2px solid rgba(255,107,157,.4);box-shadow:0 8px 30px rgba(0,0,0,.55);bottom:calc(5.5rem + env(safe-area-inset-bottom));right:1rem;touch-action:none}
+#remVMini{width:100%;aspect-ratio:3/5;object-fit:cover;background:#1a0030;display:block}
+.mini-bar{background:rgba(0,0,0,.8);display:flex;align-items:center;gap:.2rem;padding:.28rem .4rem;justify-content:space-between}
+.mini-bar button{background:none;border:none;color:#fff;cursor:pointer;font-size:.85rem;padding:.15rem .35rem;border-radius:6px;transition:background .15s}
+.mini-bar button:active{background:rgba(255,255,255,.15)}
+.mini-end{color:#ff6b6b!important}
+.mini-timer{font-size:.6rem;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+/* Incoming */
+#inc{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;background:rgba(4,0,10,.92);backdrop-filter:blur(20px)}
+.incc{background:rgba(18,0,30,.97);border:1px solid var(--border2);border-radius:28px;padding:2rem;text-align:center;max-width:290px;width:90%}
+.inc-type{font-size:.68rem;color:var(--violet);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.inc-av{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,rgba(255,107,157,.4),rgba(199,125,255,.4));margin:0 auto .85rem;display:flex;align-items:center;justify-content:center;font-size:2rem;animation:ir 1s ease-in-out infinite,incG 1.5s ease-out infinite}
+@keyframes ir{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes incG{0%{box-shadow:0 0 0 0 rgba(255,107,157,.5)}70%{box-shadow:0 0 0 20px rgba(255,107,157,0)}100%{box-shadow:0 0 0 0 rgba(255,107,157,0)}}
+.inc-name{font-size:1.25rem;font-weight:700;margin-bottom:.2rem}
+.inc-sub{color:var(--dim);font-size:.8rem;margin-bottom:1.4rem}
+.inc-btns{display:flex;justify-content:center;gap:2rem;align-items:center}
+.incb{width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;font-size:1.4rem;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.incb:active{transform:scale(.9)}
+.incb.yes{background:#34c759;color:#fff;box-shadow:0 4px 16px rgba(52,199,89,.4)}
+.incb.no{background:#ff3b30;color:#fff;box-shadow:0 4px 16px rgba(255,59,48,.4)}
+/* File bubble */
+.fbbl{display:flex;align-items:center;gap:.5rem;padding:.2rem 0}
+.ficon{font-size:1.45rem;flex-shrink:0}
+.finfo{flex:1;min-width:0}
+.fname{font-size:.8rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsize{font-size:.62rem;color:var(--dim);margin-top:.06rem}
+a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;font-size:.68rem;text-decoration:none;flex-shrink:0;display:inline-block}
+/* Modal */
+#mo{position:fixed;inset:0;z-index:170;background:rgba(4,0,10,.88);backdrop-filter:blur(12px);display:flex;align-items:flex-end;justify-content:center;padding:1rem}
+.ms{background:rgba(16,0,26,.98);border:1px solid var(--border);border-radius:24px 24px 0 0;width:100%;max-width:460px;padding:1.4rem;padding-bottom:calc(1.4rem + env(safe-area-inset-bottom));max-height:88dvh;overflow-y:auto;display:flex;flex-direction:column;gap:.9rem}
+.mt{font-size:.98rem;font-weight:700;text-align:center}
+.mf{display:flex;flex-direction:column;gap:.35rem}
+.ml{font-size:.73rem;color:var(--dim);font-weight:500}
+.mbtns{display:flex;gap:.7rem;margin-top:.4rem}
+.mbtns .btn{flex:1}
+.photo-up{border:2px dashed var(--border);border-radius:14px;padding:1.3rem;text-align:center;cursor:pointer;color:var(--dim);font-size:.8rem;transition:border-color .2s}
+.photo-up:active{border-color:var(--rose)}
+#mprev{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:none}
+#mprev.show{display:block}
+/* Settings rows */
+.sgrp{display:flex;flex-direction:column;gap:.45rem}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:.8rem .95rem;background:var(--card);border:1px solid var(--border);border-radius:14px}
+.srl{font-size:.83rem}
+.srsl{font-size:.68rem;color:var(--dim);margin-top:.08rem}
+.srv{font-size:.78rem;color:var(--rose);cursor:pointer}
+/* Image viewer */
+#iv{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center}
+#iv img{max-width:100%;max-height:100%;object-fit:contain}
+#iv button{position:absolute;top:max(.9rem,env(safe-area-inset-top));right:1rem;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:1.3rem;width:38px;height:38px;border-radius:50%;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="sb"></div>
+
+<!-- SETUP -->
+<div id="setup">
+  <div class="sc" id="s0">
+    <div class="logo">JustUs 💫</div>
+    <div class="tagline">A private universe — just for two</div>
+    <div class="setup-btns">
+      <button class="btn btn-p" onclick="showCreate()">Create Our Space ✨</button>
+      <button class="btn btn-g" onclick="showJoin()">Enter Soul Key 🔑</button>
+    </div>
+  </div>
+  <div class="sc hidden" id="s1">
+    <div class="logo" style="font-size:1.4rem;margin-bottom:.5rem">Create Your Space</div>
+    <div class="field"><label class="lbl">Your name</label><input id="s1name" type="text" placeholder="e.g. Lily" autocomplete="off"></div>
+    <div class="field"><label class="lbl">Your soul key — share this with your person</label>
+      <div class="sk-box"><div class="sk-val" id="s1key">——</div><div class="sk-hint">Copy and send this to them 💌</div></div>
+    </div>
+    <div class="setup-btns">
+      <button class="btn btn-p" id="s1btn" onclick="startCreate()">Start Waiting 💗</button>
+    </div>
+    <div class="wait-row hidden" id="s1wait"><div class="pdot"></div> Waiting for your person…</div>
+    <div class="back-link"><button onclick="showMain0()">← Back</button></div>
+  </div>
+  <div class="sc hidden" id="s2">
+    <div class="logo" style="font-size:1.4rem;margin-bottom:.5rem">Join Your Space</div>
+    <div class="field"><label class="lbl">Your name</label><input id="s2name" type="text" placeholder="e.g. Alex" autocomplete="off"></div>
+    <div class="field"><label class="lbl">Soul key (from your person)</label><input id="s2key" type="text" placeholder="e.g. a3f7b2c1" maxlength="8" autocomplete="off" style="letter-spacing:.2em;font-size:1.1rem;text-transform:lowercase"></div>
+    <div class="setup-btns">
+      <button class="btn btn-p" onclick="startJoin()">Connect 💞</button>
+    </div>
+    <div class="back-link"><button onclick="showMain0()">← Back</button></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header id="hdr">
+    <div id="appTitle">JustUs 💫</div>
+    <div id="pStatus">
+      <span id="pHeart">💗</span>
+      <div>
+        <div id="pName" style="font-size:.83rem;font-weight:600">—</div>
+        <div id="pSub" style="font-size:.66rem;color:var(--dim)">Offline</div>
+      </div>
+    </div>
+    <div id="hdrBtns">
+      <button class="hb" onclick="startCall()">📞</button>
+      <button class="hb" onclick="showTab('tSpace',this,3)">⚙️</button>
+    </div>
+  </header>
+
+  <div id="tc">
+    <!-- HOME -->
+    <div id="tHome" class="tp active">
+      <div class="presence">
+        <div class="porb">
+          <div class="orb-ring" id="myOrb"><div class="orb-av" id="myAv">🌟</div></div>
+          <div class="orb-name" id="myOrbName">You</div>
+          <div class="orb-mood" id="myOrbMood"></div>
+        </div>
+        <div class="pcon">
+          <div id="hbDisp">💗</div>
+          <div class="cline"></div>
+          <div style="font-size:.6rem;color:var(--faint)">P2P</div>
+          <div class="cline"></div>
+        </div>
+        <div class="porb">
+          <div class="orb-ring" id="pOrb"><div class="orb-av" id="pAv">🌙</div></div>
+          <div class="orb-name" id="pOrbName">—</div>
+          <div class="orb-mood" id="pOrbMood"></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-t">How are you feeling?</div>
+        <div class="mood-grid" id="moodGrid"></div>
+      </div>
+      <div class="hacts">
+        <div class="abt" id="nudgeBtn" onclick="sendNudge()">
+          <div class="ai">🤍</div><div class="al">Thinking of You</div>
+        </div>
+        <div class="abt" onclick="startCall()">
+          <div class="ai">📹</div><div class="al">Video Call</div>
+        </div>
+        <div class="abt" onclick="startVoiceCall()">
+          <div class="ai">📞</div><div class="al">Voice Call</div>
+        </div>
+      </div>
+      <div class="stats" id="statsBar">
+        <div class="sv"><div class="sn" id="statDays">—</div><div class="sl">Days Together</div></div>
+        <div class="sv"><div class="sn" id="statMsgs">—</div><div class="sl">Messages</div></div>
+        <div class="sv"><div class="sn" id="statMems">—</div><div class="sl">Memories</div></div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="tChat" class="tp" style="padding:0;display:flex;flex-direction:column">
+      <div id="msgs"></div>
+      <div id="cia">
+        <div id="rbanner" class="hidden">
+          <span>↩</span><span class="rt" id="rbannerTxt"></span>
+          <button onclick="clearReply()">✕</button>
+        </div>
+        <div id="crow">
+          <div style="position:relative;flex:1;display:flex;align-items:flex-end;gap:.45rem">
+            <button class="cab cab-g" onclick="toggleEmoji()">😊</button>
+            <button class="cab cab-g" onclick="document.getElementById('fInput').click()" title="Send file">📎</button>
+            <input id="fInput" type="file" style="display:none" onchange="handleFileInput(this)">
+            <textarea id="ci" rows="1" placeholder="Say something sweet…" oninput="onType()" onkeydown="onKey(event)"></textarea>
+            <div id="ep">
+              <div class="ecats" id="ecats"></div>
+              <div class="egrid" id="egrid"></div>
+            </div>
+          </div>
+          <button class="cab cab-g" id="voiceBtn">🎤</button>
+          <button class="cab cab-s" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMORIES -->
+    <div id="tMem" class="tp">
+      <div>
+        <div class="sh"><div class="stl">💝 Our Memories</div><button class="addb" onclick="openMemModal()">+</button></div>
+        <div class="mgrid" id="mgrid"><div class="nop">No memories yet — add your first one! 📸</div></div>
+      </div>
+      <div>
+        <div class="sh"><div class="stl">🤝 Our Promises</div><button class="addb" onclick="openPromModal()">+</button></div>
+        <div class="plist" id="plist"><div class="nop2">No promises yet 💭</div></div>
+      </div>
+      <div>
+        <div class="sh"><div class="stl">⏳ Countdowns</div><button class="addb" onclick="openCdModal()">+</button></div>
+        <div class="cdlist" id="cdlist"></div>
+      </div>
+    </div>
+
+    <!-- SPACE -->
+    <div id="tSpace" class="tp">
+      <div class="tgc">
+        <div class="tgd" id="tdDays">—</div>
+        <div class="tgl">Days Together 💫</div>
+        <div class="tgdate" id="tgdate" onclick="openTsModal()">Set your anniversary →</div>
+      </div>
+      <div class="dqc">
+        <div class="dqt">💬 Daily Question</div>
+        <div class="dqq" id="dqq">Loading…</div>
+        <div class="dqa">
+          <textarea id="myAns" placeholder="Your answer…" rows="2"></textarea>
+          <button class="btn btn-p" style="padding:.5rem .9rem;font-size:.8rem" onclick="sendAnswer()">Send</button>
+        </div>
+        <div class="dqpa hidden" id="pAnsBox">
+          <span class="dqpl" id="pAnsLabel">Partner</span>
+          <span id="pAns"></span>
+        </div>
+      </div>
+      <div class="songc">
+        <div class="sh" style="margin-bottom:.6rem"><div class="stl">🎵 Our Song</div><button class="song-edit" onclick="openSongModal()">✏️</button></div>
+        <div id="songDisp"><div class="nosong" onclick="openSongModal()">Tap to set your song 🎶</div></div>
+      </div>
+      <div>
+        <div class="sh" style="margin-bottom:.6rem"><div class="stl">⚙️ Settings</div></div>
+        <div class="sgrp">
+          <div class="srow"><div><div class="srl">Your name</div><div class="srsl" id="setMyName">—</div></div><span class="srv" onclick="openNameModal()">Change</span></div>
+          <div class="srow"><div><div class="srl">Soul Key</div><div class="srsl" id="setSoulKey">—</div></div><span class="srv" onclick="copySoulKey()">Copy</span></div>
+          <div class="srow"><div><div class="srl">Partner name</div><div class="srsl" id="setPartnerName">—</div></div><span class="srv" onclick="openPNameModal()">Edit</span></div>
+          <div class="srow"><div><div class="srl">Clear chat history</div></div><span class="srv" onclick="clearChat()">Clear</span></div>
+          <div class="srow"><div><div class="srl">Reset everything</div></div><span class="srv" style="color:#ff6b6b" onclick="resetAll()">Reset</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="nav">
+    <button class="nb on" id="nb0" onclick="showTab('tHome',this,0)"><span class="ni">💫</span><span class="nl">Us</span></button>
+    <button class="nb" id="nb1" onclick="showTab('tChat',this,1)"><span class="ni">💬</span><span class="nl">Chat</span><span class="nbadge hidden" id="cbadge">0</span></button>
+    <button class="nb" id="nb2" onclick="showTab('tMem',this,2)"><span class="ni">🌸</span><span class="nl">Memories</span></button>
+    <button class="nb" id="nb3" onclick="showTab('tSpace',this,3)"><span class="ni">🔮</span><span class="nl">Space</span></button>
+  </nav>
+</div>
+
+<!-- CALL -->
+<div id="call" class="hidden">
+  <video id="remV" autoplay playsinline webkit-playsinline></video>
+  <div id="callBg">
+    <div id="callBgAv">💗</div>
+    <div id="callBgName"></div>
+  </div>
+  <div id="ssInd" class="hidden">📺 You are screen sharing</div>
+  <div id="callTop">
+    <button class="ctop-btn" onclick="minimizeCall()" title="Minimize">⌄</button>
+    <div class="ctop-center">
+      <div class="ctop-name" id="callPname">—</div>
+      <div class="ctop-sub" id="callSub">Ringing…</div>
+      <div class="ctop-timer hidden" id="callTimer">0:00</div>
+    </div>
+    <div class="ctop-qual" id="callQual" title="Connection">●</div>
+  </div>
+  <div id="callSpacer"></div>
+  <div id="locVWrap">
+    <video id="locV" autoplay playsinline webkit-playsinline muted></video>
+  </div>
+  <div id="callControls">
+    <div class="cc-row">
+      <button class="cbtn" id="muteBtn" onclick="toggleMute()"><span class="cbi">🎤</span><span class="cbl">Mute</span></button>
+      <button class="cbtn" id="camBtn" onclick="toggleCam()"><span class="cbi">📹</span><span class="cbl">Camera</span></button>
+      <button class="cbtn" id="spkBtn" onclick="toggleSpeaker()"><span class="cbi">🔊</span><span class="cbl">Speaker</span></button>
+      <button class="cbtn" id="scrBtn" onclick="toggleScreenShare()"><span class="cbi">🖥️</span><span class="cbl">Share</span></button>
+    </div>
+    <div class="cc-row-main">
+      <button class="cbtn" id="flipBtn" onclick="flipCamera()"><span class="cbi">🔄</span><span class="cbl">Flip</span></button>
+      <button class="cbtn end" onclick="endCall()"><span class="cbi">📵</span></button>
+      <button class="cbtn" onclick="callToChat()"><span class="cbi">💬</span><span class="cbl">Chat</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- MINI CALL -->
+<div id="callMini" class="hidden">
+  <video id="remVMini" autoplay playsinline webkit-playsinline></video>
+  <div class="mini-bar">
+    <button onclick="maximizeCall()" title="Expand">⛶</button>
+    <span class="mini-timer" id="miniTimer">0:00</span>
+    <button class="mini-end" onclick="endCall()" title="End call">📵</button>
+  </div>
+</div>
+
+<!-- INCOMING CALL -->
+<div id="inc" class="hidden">
+  <div class="incc">
+    <div class="inc-type" id="incType">📹 Video Call</div>
+    <div class="inc-av" id="incAv">💗</div>
+    <div class="inc-name" id="incName">—</div>
+    <div class="inc-sub">is calling you…</div>
+    <div class="inc-btns">
+      <button class="incb yes" onclick="acceptCall()">📞</button>
+      <button class="incb no" onclick="declineCall()">📵</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="mo" class="hidden" onclick="e => { if(e.target===this) closeModal() }">
+  <div class="ms" id="ms"></div>
+</div>
+
+<!-- IMAGE VIEWER -->
+<div id="iv" class="hidden">
+  <img id="ivImg">
+  <button onclick="closeIv()">✕</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ── STORAGE ──────────────────────────────────────────────
+const K = 'ju_';
+function ld(k,d=null){try{const v=localStorage.getItem(K+k);return v===null?d:JSON.parse(v)}catch{return d}}
+function sv(k,v){localStorage.setItem(K+k,JSON.stringify(v))}
+
+// ── STATE ─────────────────────────────────────────────────
+let soulKey=ld('sk',null), myRole=ld('role',null), myName=ld('name',''), partnerName=ld('pname','');
+let togetherSince=ld('ts',null), ourSong=ld('song',null);
+let myMood=ld('mood',0), partnerMood=ld('pmood',null);
+let promises=ld('proms',[]), memories=ld('mems',[]), countdowns=ld('cds',[]);
+let chatHistory=ld('chat',[]), totalMsgs=ld('tmsg',0);
+let dailyData=ld('daily',{}); // {date:{myAns,pAns}}
+
+let peer=null, dataConn=null, mediaConn=null;
+let localStream=null, isInCall=false;
+let connected=false, pOnline=false;
+let unread=0, lastPing=0;
+let typingTimer=null, theirTyping=false;
+let replyTarget=null, facingMode='user';
+let recorder=null, recChunks=[], isRec=false;
+let currentTab='tHome', msgIdCounter=ld('mid',0);
+let msgMap={}; // id -> {el, data}
+
+// ── MOODS ─────────────────────────────────────────────────
+const MOODS=[
+  {e:'😊',n:'Happy',c:'#ffd166'},{e:'🥰',n:'Loved',c:'#ff6b9d'},
+  {e:'😌',n:'Calm',c:'#72efdd'},{e:'🤩',n:'Excited',c:'#ff9f1c'},
+  {e:'🤔',n:'Thinking',c:'#c77dff'},{e:'😴',n:'Tired',c:'#8d99ae'},
+  {e:'🥺',n:'Sad',c:'#74b0ff'},{e:'😈',n:'Playful',c:'#ff4dff'}
+];
+
+// ── EMOJI ─────────────────────────────────────────────────
+const ECATS=[
+  {l:'❤️',e:['❤️','💕','💗','💖','💝','💘','💓','💞','🥰','😍','💌','💑','💏','👫','❤️‍🔥','💋','🌹','✨','🌟','💫','🫶','🤗','😘','🥺','💐','🎁','🌈','🕊️','🌸','🍓']},
+  {l:'😀',e:['😀','😄','😂','🤣','😊','😇','🥳','🤩','😎','🥴','😭','🥲','😤','🤭','🤫','🫠','🤪','😵','🥰','😏','😒','😔','😢','😩','🤯','🫡','🤔','🫣','😬','😌']},
+  {l:'👋',e:['👋','🤝','🙌','👏','🫶','🤜','🤛','✊','👊','🤙','👍','👎','☝️','✌️','🤞','🖖','🫰','💅','🙏','🤲','💪','🤟','✋','🖐️','👐','🙆','🤷','🤦','💃','🕺']},
+  {l:'🎉',e:['🎉','🎊','🎈','🎁','🎀','🥂','🍾','🎂','🎆','🎇','✨','🌠','🪄','🔮','💎','🏆','🌴','🌺','🌻','🦋','🐝','🌙','⭐','🌟','🍕','🍔','🍣','🍦','☕','🍷']},
+  {l:'🩷',e:['mwah 💋','miss you 🥺','good morning ☀️','goodnight 🌙','thinking of you 💭','i love you ❤️','you\'re perfect 🌟','my favourite 🥰','hurry back 🏃','you okay? 💗','sending hugs 🤗','always 💫','dream of me 🌸','forever yours 💍','proud of you 💪'],isS:true}
+];
+let eCat=0;
+
+// ── DAILY QUESTIONS ───────────────────────────────────────
+const DQS=[
+  "What's your favorite memory of us so far?",
+  "If we could teleport anywhere right now, where would you want to go?",
+  "What's one little thing I do that always makes you smile?",
+  "Describe your perfect day with me.",
+  "What three words best describe us?",
+  "What song reminds you most of us?",
+  "What's something you want us to try together?",
+  "How did you know I was someone special?",
+  "What's your dream for our future?",
+  "What do you love most about our relationship?",
+  "What's the funniest moment we've shared?",
+  "If you could plan a surprise for me, what would it be?",
+  "What's something you've never told me?",
+  "What makes you feel most loved by me?",
+  "What's a small thing that means a lot coming from me?",
+  "If we had a theme song, what would it be?",
+  "What adventure should we go on together?",
+  "What's something about me that still surprises you?",
+  "In what ways do you think we've grown together?",
+  "What would you want our home to feel like?"
+];
+
+// ── SETUP ─────────────────────────────────────────────────
+function showMain0(){['s0','s1','s2'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById('s0').classList.remove('hidden')}
+function showCreate(){
+  document.getElementById('s0').classList.add('hidden');
+  document.getElementById('s1').classList.remove('hidden');
+  const k=randKey();
+  document.getElementById('s1key').textContent=k;
+  document.getElementById('s1').dataset.key=k;
+}
+function showJoin(){
+  document.getElementById('s0').classList.add('hidden');
+  document.getElementById('s2').classList.remove('hidden');
+}
+function randKey(){return Math.random().toString(36).slice(2,6)+Math.random().toString(36).slice(2,6)}
+
+function startCreate(){
+  const name=document.getElementById('s1name').value.trim();
+  if(!name){toast('Enter your name 💕');return}
+  const key=document.getElementById('s1').dataset.key;
+  soulKey=key;myRole='a';myName=name;
+  sv('sk',key);sv('role','a');sv('name',name);
+  document.getElementById('s1btn').classList.add('hidden');
+  document.getElementById('s1wait').classList.remove('hidden');
+  initPeer();
+}
+function startJoin(){
+  const name=document.getElementById('s2name').value.trim();
+  const key=document.getElementById('s2key').value.trim().toLowerCase();
+  if(!name){toast('Enter your name 💕');return}
+  if(key.length<4){toast('Enter the soul key 🔑');return}
+  soulKey=key;myRole='b';myName=name;
+  sv('sk',key);sv('role','b');sv('name',name);
+  initPeer();
+}
+
+// ── PEER / WEBRTC ─────────────────────────────────────────
+function myPeerId(){return 'jus'+soulKey+'_'+myRole}
+function theirPeerId(){return 'jus'+soulKey+'_'+(myRole==='a'?'b':'a')}
+
+function initPeer(){
+  peer=new Peer(myPeerId(),{
+    config:{iceServers:[
+      {urls:'stun:stun.l.google.com:19302'},
+      {urls:'stun:stun1.l.google.com:19302'},
+      {urls:'stun:stun2.l.google.com:19302'},
+      {urls:'stun:stun3.l.google.com:19302'},
+      {urls:'stun:stun4.l.google.com:19302'},
+      {urls:'stun:stun.stunprotocol.org:3478'},
+      {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+      {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+      {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}
+    ]}
+  });
+  peer.on('open',()=>{
+    if(myRole==='b') connectToPeer();
+    launchApp();
+  });
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'){
+      // Our peer ID is taken — wait and retry (partner might still be registering)
+      setTimeout(()=>{peer?.destroy();initPeer()},4000);
+      return;
+    }
+    if(e.type==='peer-unavailable'){
+      // Partner not online yet, retry quietly
+      setTimeout(reconnect,5000);return;
+    }
+    if(!connected) setTimeout(reconnect,4000);
+  });
+  peer.on('connection',conn=>wireData(conn));
+  peer.on('call',c=>{
+    if(isInCall){c.close();return}
+    showIncoming(c);
+  });
+}
+
+function connectToPeer(){
+  const conn=peer.connect(theirPeerId(),{reliable:true,serialization:'json'});
+  wireData(conn);
+}
+
+function reconnect(){
+  if(connected||!peer)return;
+  connectToPeer(); // both roles attempt connection
+}
+
+let pingIv=null;
+function wireData(conn){
+  // Close existing connection gracefully
+  if(dataConn&&dataConn!==conn){try{dataConn.close()}catch{}}
+  dataConn=conn;
+  conn.on('open',()=>{
+    connected=true;pOnline=true;lastPing=Date.now();
+    clearInterval(pingIv);
+    pingIv=setInterval(()=>{if(dataConn?.open)sendD({type:'ping'})},15000);
+    sendD({type:'hello',name:myName,mood:myMood,role:myRole});
+    updatePresence();
+    toast(partnerName?partnerName+' is here 💗':'Connected 💗');
+  });
+  conn.on('data',d=>handleData(d));
+  conn.on('close',()=>{clearInterval(pingIv);connected=false;pOnline=false;updatePresence();setTimeout(reconnect,3000)});
+  conn.on('error',()=>{clearInterval(pingIv);connected=false;pOnline=false;updatePresence();setTimeout(reconnect,3000)});
+}
+
+function sendD(data){if(dataConn?.open) dataConn.send(data)}
+
+// ── CHUNKED TRANSFER (for large images/voice/files) ────────
+const CHUNK_SZ=15000; // 15KB — safe DataChannel size
+let chunkBufs={};
+function sendLargeD(data){
+  const str=JSON.stringify(data);
+  if(str.length<CHUNK_SZ){sendD(data);return}
+  const cid=data.id||('ck'+Date.now());
+  const total=Math.ceil(str.length/CHUNK_SZ);
+  for(let i=0;i<total;i++){
+    sendD({type:'chunk',cid,i,n:total,d:str.slice(i*CHUNK_SZ,(i+1)*CHUNK_SZ)});
+  }
+}
+function handleChunk(c){
+  const{cid,i,n,d}=c;
+  if(!chunkBufs[cid])chunkBufs[cid]={parts:new Array(n).fill(null),got:0};
+  if(!chunkBufs[cid].parts[i]){chunkBufs[cid].parts[i]=d;chunkBufs[cid].got++}
+  if(chunkBufs[cid].got===n){
+    try{const full=JSON.parse(chunkBufs[cid].parts.join(''));delete chunkBufs[cid];handleData(full)}
+    catch(e){delete chunkBufs[cid]}
+  }
+}
+
+function handleData(d){
+  switch(d.type){
+    case 'chunk': handleChunk(d);break;
+    case 'ping': pOnline=true;lastPing=Date.now();updatePresence();sendD({type:'pong'});break;
+    case 'pong': pOnline=true;lastPing=Date.now();updatePresence();break;
+    case 'hello':
+      partnerName=d.name;sv('pname',d.name);
+      partnerMood=d.mood;sv('pmood',d.mood);
+      updatePresence();updatePartnerMood();
+      document.getElementById('pName').textContent=partnerName;
+      document.getElementById('pOrbName').textContent=partnerName;
+      document.getElementById('setPartnerName').textContent=partnerName;
+      break;
+    case 'mood': partnerMood=d.mood;sv('pmood',d.mood);updatePartnerMood();break;
+    case 'nudge': showNudge();break;
+    case 'typing': showTyping(d.on);break;
+    case 'message': recvMsg(d);break;
+    case 'sticker': recvSticker(d);break;
+    case 'image': recvImage(d);break;
+    case 'voice': recvVoice(d);break;
+    case 'file': recvFile(d);break;
+    case 'call_end': hideCall();toast((partnerName||'Partner')+' ended the call 📵');break;
+    case 'receipt': handleReceipt(d);break;
+    case 'react': handleReact(d);break;
+    case 'delete': handleDelete(d);break;
+    case 'promise_sync': handlePromiseSync(d.list);break;
+    case 'daily_answer': handleDailyAnswer(d);break;
+    case 'ring': showIncomingData(d);break;
+    case 'ring_accept': startCallMedia(false);break;
+    case 'ring_decline': hideCall();toast(partnerName+' is busy 💔');break;
+  }
+}
+
+// ── APP LAUNCH ────────────────────────────────────────────
+function launchApp(){
+  document.getElementById('setup').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('myOrbName').textContent=myName;
+  document.getElementById('pOrbName').textContent=partnerName||'—';
+  document.getElementById('pName').textContent=partnerName||'—';
+  document.getElementById('setMyName').textContent=myName;
+  document.getElementById('setSoulKey').textContent=soulKey;
+  document.getElementById('setPartnerName').textContent=partnerName||'—';
+  buildStars();buildMoods();buildEmoji();initPipDrag();
+  renderHistory();renderPromises();renderCountdowns();renderMemories();
+  updateStats();updateTogetherDays();loadDailyQ();
+  updateMyMood(myMood,false);
+  if(partnerMood!==null) updatePartnerMood();
+  // Voice button
+  const vb=document.getElementById('voiceBtn');
+  vb.addEventListener('touchstart',startRec,{passive:false});
+  vb.addEventListener('touchend',stopRec,{passive:false});
+  vb.addEventListener('mousedown',startRec);
+  vb.addEventListener('mouseup',stopRec);
+  // Ping check
+  setInterval(()=>{if(pOnline&&Date.now()-lastPing>35000){pOnline=false;updatePresence()}},5000);
+  // Auto-reconnect
+  if(!connected&&myRole==='b') setTimeout(connectToPeer,1500);
+  updatePresence();
+}
+
+// ── PRESENCE ──────────────────────────────────────────────
+function updatePresence(){
+  const ph=document.getElementById('pHeart');
+  const ps=document.getElementById('pSub');
+  const porb=document.getElementById('pOrb');
+  const hbd=document.getElementById('hbDisp');
+  if(pOnline){
+    ph.classList.add('beat');hbd.classList.add('beat');
+    porb.classList.add('on');
+    ps.textContent='Online 💚';
+  } else {
+    ph.classList.remove('beat');hbd.classList.remove('beat');
+    porb.classList.remove('on');
+    ps.textContent='Offline';
+  }
+}
+
+// ── MOODS ─────────────────────────────────────────────────
+function buildMoods(){
+  const g=document.getElementById('moodGrid');
+  g.innerHTML=MOODS.map((m,i)=>`<div class="mc ${i===myMood?'sel':''}" onclick="updateMyMood(${i})"><div class="me">${m.e}</div><div class="mn">${m.n}</div></div>`).join('');
+}
+function updateMyMood(i,sync=true){
+  myMood=i;sv('mood',i);
+  document.querySelectorAll('.mc').forEach((c,j)=>c.classList.toggle('sel',j===i));
+  document.getElementById('myOrbMood').textContent=MOODS[i].e+' '+MOODS[i].n;
+  if(sync) sendD({type:'mood',mood:i});
+}
+function updatePartnerMood(){
+  if(partnerMood===null)return;
+  const m=MOODS[partnerMood];
+  document.getElementById('pOrbMood').textContent=m.e+' '+m.n;
+}
+
+// ── NUDGE ─────────────────────────────────────────────────
+function sendNudge(){
+  if(!connected){toast('Not connected 💔');return}
+  sendD({type:'nudge'});
+  showNudgeSelf();toast('Thinking of You sent 💗');
+}
+function showNudge(){
+  playChime();
+  const d=document.createElement('div');
+  d.className='nud-overlay';
+  d.innerHTML='<div class="nud-h">💗</div>';
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),1800);
+  toast(partnerName+' is thinking of you 💗');
+}
+function showNudgeSelf(){
+  const btn=document.getElementById('nudgeBtn');
+  btn.querySelector('.ai').textContent='💗';
+  setTimeout(()=>btn.querySelector('.ai').textContent='🤍',1000);
+}
+
+// ── TAB NAV ───────────────────────────────────────────────
+function showTab(id,el,i){
+  document.querySelectorAll('.tp').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('nb'+i).classList.add('on');
+  currentTab=id;
+  if(id==='tChat'){unread=0;const b=document.getElementById('cbadge');b.classList.add('hidden');b.textContent='0';markRead();}
+  if(id==='tHome') updateStats();
+}
+
+// ── CHAT ──────────────────────────────────────────────────
+let lastDate='';
+function msgId(){msgIdCounter++;sv('mid',msgIdCounter);return 'msg'+msgIdCounter}
+
+function sendMsg(){
+  const ci=document.getElementById('ci');
+  const text=ci.value.trim();
+  if(!text)return;
+  ci.value='';ci.style.height='';
+  const id=msgId();
+  const data={type:'message',id,name:myName,text,timestamp:Date.now(),mine:true,replyTo:replyTarget?{...replyTarget}:null};
+  renderMsg(data);
+  saveChat(data);
+  sendD(data);
+  clearReply();
+  totalMsgs++;sv('tmsg',totalMsgs);
+}
+
+function recvMsg(d){
+  d.mine=false;
+  renderMsg(d);
+  saveChat(d);
+  sendD({type:'receipt',msgId:d.id,status:currentTab==='tChat'?'read':'delivered'});
+  totalMsgs++;sv('tmsg',totalMsgs);
+  if(currentTab!=='tChat'){
+    unread++;const b=document.getElementById('cbadge');
+    b.textContent=unread>9?'9+':unread;b.classList.remove('hidden');
+  }
+  playChime();
+}
+
+function renderMsg(d,fromHist=false){
+  maybeDate(d.timestamp);
+  const wrap=document.createElement('div');
+  wrap.className='mw '+(d.mine?'me':'them');
+  const bbl=document.createElement('div');
+  bbl.className='bbl '+(d.mine?'me':'them');
+  bbl.dataset.id=d.id;
+  if(d.replyTo) bbl.innerHTML+=`<div class="rctx">${esc(d.replyTo.name)}: ${esc(d.replyTo.text||'…')}</div>`;
+  bbl.innerHTML+=`<div class="msg-text">${renderMd(d.text)}</div>`;
+  if(d.reaction) bbl.innerHTML+=`<div class="react-tag">${d.reaction}</div>`;
+  const tsRow=`<span class="ts">${fmtTime(d.timestamp)}${d.mine?'<span class="tick" data-s="sent">✓</span>':''}</span>`;
+  bbl.innerHTML+=tsRow;
+  bbl.addEventListener('contextmenu',e=>{e.preventDefault();showMsgMenu(d,bbl)});
+  bbl.addEventListener('touchstart',longPressStart.bind(null,d,bbl),{passive:true});
+  bbl.addEventListener('touchend',longPressEnd);
+  wrap.appendChild(bbl);
+  document.getElementById('msgs').appendChild(wrap);
+  if(!fromHist) scrollMsgs();
+  msgMap[d.id]={el:bbl,data:d};
+}
+
+let lpTimer=null;
+function longPressStart(d,el){lpTimer=setTimeout(()=>showMsgMenu(d,el),500)}
+function longPressEnd(){clearTimeout(lpTimer)}
+
+function showMsgMenu(d,el){
+  // Remove existing popups
+  document.querySelectorAll('.rpop').forEach(p=>p.remove());
+  const reactions=['❤️','😂','😮','😢','👍','💋'];
+  const pop=document.createElement('div');
+  pop.className='rpop '+(d.mine?'me':'them');
+  pop.innerHTML=reactions.map(r=>`<div class="ri" onclick="sendReact('${d.id}','${r}',this.closest('.rpop'))">${r}</div>`).join('');
+  if(!d.mine) pop.innerHTML+=`<div class="ri" onclick="setReply(${JSON.stringify({id:d.id,name:d.name,text:d.text}).replace(/"/g,'&quot;')},this.closest('.rpop'))">↩</div>`;
+  if(d.mine) pop.innerHTML+=`<div class="ri" onclick="delMsg('${d.id}',this.closest('.rpop'))">🗑️</div>`;
+  el.style.position='relative';
+  el.appendChild(pop);
+  setTimeout(()=>document.addEventListener('click',()=>pop.remove(),{once:true}),50);
+}
+
+function sendReact(id,r,pop){
+  pop?.remove();
+  if(msgMap[id]){
+    const el=msgMap[id].el;
+    let rt=el.querySelector('.react-tag');
+    if(!rt){rt=document.createElement('div');rt.className='react-tag';el.appendChild(rt)}
+    rt.textContent=r;
+  }
+  sendD({type:'react',msgId:id,reaction:r});
+  updateChatRecord(id,{reaction:r});
+}
+function handleReact(d){
+  if(!msgMap[d.msgId])return;
+  const el=msgMap[d.msgId].el;
+  let rt=el.querySelector('.react-tag');
+  if(!rt){rt=document.createElement('div');rt.className='react-tag';el.appendChild(rt)}
+  rt.textContent=d.reaction;
+  updateChatRecord(d.msgId,{reaction:d.reaction});
+}
+
+function setReply(data,pop){
+  pop?.remove();
+  replyTarget=data;
+  document.getElementById('rbanner').classList.remove('hidden');
+  document.getElementById('rbannerTxt').textContent=data.name+': '+(data.text||'…');
+  document.getElementById('ci').focus();
+}
+function clearReply(){replyTarget=null;document.getElementById('rbanner').classList.add('hidden')}
+
+function delMsg(id,pop){
+  pop?.remove();
+  if(msgMap[id]) msgMap[id].el.closest('.mw').remove();
+  sendD({type:'delete',msgId:id});
+  removeChatRecord(id);
+}
+function handleDelete(d){if(msgMap[d.msgId]) msgMap[d.msgId].el.closest('.mw').remove()}
+
+function handleReceipt(d){
+  if(!msgMap[d.msgId])return;
+  const tick=msgMap[d.msgId].el.querySelector('.tick');
+  if(tick){tick.textContent=d.status==='read'?' ✓✓':' ✓✓';tick.setAttribute('data-s',d.status)}
+}
+
+function markRead(){
+  Object.values(msgMap).forEach(({data,el})=>{
+    if(!data.mine) sendD({type:'receipt',msgId:data.id,status:'read'});
+  });
+}
+
+function showTyping(on){
+  theirTyping=on;
+  const existing=document.getElementById('typdots');
+  if(on&&!existing){
+    const w=document.createElement('div');w.className='mw them';
+    const b=document.createElement('div');b.className='bbl them';b.id='typdots';
+    b.innerHTML='<div class="tydots"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
+    w.appendChild(b);document.getElementById('msgs').appendChild(w);scrollMsgs();
+  } else if(!on&&existing) existing.closest('.mw').remove();
+}
+
+function onType(){
+  const ci=document.getElementById('ci');
+  ci.style.height='auto';ci.style.height=Math.min(ci.scrollHeight,96)+'px';
+  if(!isTyping){isTyping=true;sendD({type:'typing',on:true})}
+  clearTimeout(typingTimer);
+  typingTimer=setTimeout(()=>{isTyping=false;sendD({type:'typing',on:false})},1500);
+}
+function onKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}}
+
+function toggleEmoji(){
+  const ep=document.getElementById('ep');
+  ep.classList.toggle('open');
+  if(ep.classList.contains('open')) buildEmojiGrid(0);
+}
+function buildEmoji(){
+  const cats=document.getElementById('ecats');
+  cats.innerHTML=ECATS.map((c,i)=>`<div class="ecat ${i===0?'on':''}" onclick="buildEmojiGrid(${i})">${c.l}</div>`).join('');
+}
+function buildEmojiGrid(i){
+  eCat=i;
+  document.querySelectorAll('.ecat').forEach((c,j)=>c.classList.toggle('on',j===i));
+  const g=document.getElementById('egrid');
+  const cat=ECATS[i];
+  if(cat.isS){
+    g.innerHTML=cat.e.map(s=>`<div class="ei stk" onclick="sendSticker('${s.replace(/'/g,"\\'")}')">${s}</div>`).join('');
+  } else {
+    g.innerHTML=cat.e.map(e=>`<div class="ei" onclick="insertEmoji('${e}')">${e}</div>`).join('');
+  }
+}
+function insertEmoji(e){
+  const ci=document.getElementById('ci');
+  const pos=ci.selectionStart;
+  ci.value=ci.value.slice(0,pos)+e+ci.value.slice(ci.selectionEnd);
+  ci.selectionStart=ci.selectionEnd=pos+e.length;
+  ci.focus();
+}
+function sendSticker(s){
+  document.getElementById('ep').classList.remove('open');
+  const id=msgId();
+  const data={type:'sticker',id,name:myName,sticker:s,timestamp:Date.now(),mine:true};
+  renderSticker(data);saveChat(data);sendD(data);
+}
+function renderSticker(d,fromHist=false){
+  maybeDate(d.timestamp);
+  const wrap=document.createElement('div');wrap.className='mw '+(d.mine?'me':'them');
+  const bbl=document.createElement('div');bbl.className='bbl '+(d.mine?'me':'them');
+  bbl.innerHTML=`<div style="font-size:1.1rem;padding:.15rem 0">${esc(d.sticker)}</div><span class="ts">${fmtTime(d.timestamp)}</span>`;
+  wrap.appendChild(bbl);document.getElementById('msgs').appendChild(wrap);
+  if(!fromHist) scrollMsgs();
+}
+
+// Images (drag/paste/send)
+function sendImage(file){
+  const r=new FileReader();
+  r.onload=e=>{
+    const id=msgId();
+    const data={type:'image',id,name:myName,dataUrl:e.target.result,filename:file.name,timestamp:Date.now(),mine:true};
+    renderImage(data);saveChat({...data,dataUrl:'[photo]'});sendLargeD({...data});
+  };
+  r.readAsDataURL(file);
+}
+function renderImage(d,fromHist=false){
+  if(fromHist){renderImgPlaceholder(d);return}
+  maybeDate(d.timestamp);
+  const wrap=document.createElement('div');wrap.className='mw '+(d.mine?'me':'them');
+  const bbl=document.createElement('div');bbl.className='bbl '+(d.mine?'me':'them');
+  bbl.innerHTML=`<div class="vbbl" style="padding:0"><img src="${d.dataUrl}" style="max-width:100%;max-height:200px;border-radius:12px;cursor:pointer" onclick="openIv('${d.dataUrl}')"></div><span class="ts">${fmtTime(d.timestamp)}</span>`;
+  wrap.appendChild(bbl);document.getElementById('msgs').appendChild(wrap);
+  if(!fromHist) scrollMsgs();
+}
+function renderImgPlaceholder(d){
+  maybeDate(d.timestamp);
+  const wrap=document.createElement('div');wrap.className='mw '+(d.mine?'me':'them');
+  const bbl=document.createElement('div');bbl.className='bbl '+(d.mine?'me':'them');
+  bbl.innerHTML=`<div style="font-size:.75rem;color:var(--dim)">📷 ${esc(d.filename||'Photo')} <em>(not available offline)</em></div><span class="ts">${fmtTime(d.timestamp)}</span>`;
+  wrap.appendChild(bbl);document.getElementById('msgs').appendChild(wrap);
+}
+
+// Voice
+function getRecMime(){
+  const types=['audio/webm;codecs=opus','audio/webm','audio/ogg','audio/mp4','audio/aac'];
+  return types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+}
+function startRec(e){
+  e.preventDefault();
+  if(isRec)return;
+  navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{
+    isRec=true;recChunks=[];
+    const mime=getRecMime();
+    recorder=new MediaRecorder(s,mime?{mimeType:mime}:{});
+    recorder.ondataavailable=e=>recChunks.push(e.data);
+    recorder.onstop=()=>{
+      const blob=new Blob(recChunks,{type:recorder.mimeType||'audio/webm'});
+      const r=new FileReader();
+      r.onload=ev=>{
+        const id=msgId();
+        const dur=Math.round((Date.now()-recStart)/1000);
+        const data={type:'voice',id,name:myName,dataUrl:ev.target.result,duration:dur,timestamp:Date.now(),mine:true};
+        renderVoice(data);saveChat({...data,dataUrl:'[voice]'});sendLargeD(data);
+      };
+      r.readAsDataURL(blob);
+      s.getTracks().forEach(t=>t.stop());
+    };
+    recorder.start();
+    recStart=Date.now();
+    document.getElementById('voiceBtn').textContent='🔴';
+  }).catch(()=>toast('Microphone access denied'));
+}
+let recStart=0;
+function stopRec(e){
+  e.preventDefault();
+  if(!isRec)return;
+  isRec=false;recorder?.stop();
+  document.getElementById('voiceBtn').textContent='🎤';
+}
+function renderVoice(d,fromHist=false){
+  if(fromHist&&!d.dataUrl?.startsWith('data:')){renderVoicePlaceholder(d);return}
+  maybeDate(d.timestamp);
+  const wrap=document.createElement('div');wrap.className='mw '+(d.mine?'me':'them');
+  const bbl=document.createElement('div');bbl.className='bbl '+(d.mine?'me':'them');
+  const au=new Audio(d.dataUrl);
+  bbl.innerHTML=`<div class="vbbl">
+    <button class="vplay" onclick="this.closest('.vbbl').querySelector('audio').paused?this.closest('.vbbl').querySelector('audio').play():this.closest('.vbbl').querySelector('audio').pause()">▶</button>
+    <div class="vbar"><div class="vbar-f"></div></div>
+    <span class="vdur">${d.duration||0}s</span>
+  </div><span class="ts">${fmtTime(d.timestamp)}</span>`;
+  const auEl=document.createElement('audio');auEl.src=d.dataUrl;auEl.style.display='none';bbl.appendChild(auEl);
+  wrap.appendChild(bbl);document.getElementById('msgs').appendChild(wrap);
+  if(!fromHist) scrollMsgs();
+}
+// ── FILE SHARING ────────────────────────────────────────────
+function handleFileInput(inp){
+  const f=inp.files[0];if(!f)return;inp.value='';
+  if(f.type.startsWith('image/')) sendImage(f);
+  else sendFile(f);
+}
+function sendFile(file){
+  const r=new FileReader();
+  r.onload=e=>{
+    const id=msgId();
+    const data={type:'file',id,name:myName,dataUrl:e.target.result,filename:file.name,fileType:file.type,fileSize:file.size,timestamp:Date.now(),mine:true};
+    renderFile(data);saveChat({...data,dataUrl:'[file]'});sendLargeD(data);
+    totalMsgs++;sv('tmsg',totalMsgs);
+  };
+  r.readAsDataURL(file);
+}
+function renderFile(d,fromHist=false){
+  maybeDate(d.timestamp);
+  const wrap=document.createElement('div');wrap.className='mw '+(d.mine?'me':'them');
+  const bbl=document.createElement('div');bbl.className='bbl '+(d.mine?'me':'them');
+  const icon=fileIcon(d.fileType||d.filename||'');
+  const size=fmtBytes(d.fileSize||0);
+  const noData=fromHist&&!d.dataUrl?.startsWith('data:');
+  const dlBtn=noData?'':`<a class="fdl" href="${d.dataUrl}" download="${esc(d.filename||'file')}">↓ Save</a>`;
+  bbl.innerHTML=`<div class="fbbl">
+    <span class="ficon">${icon}</span>
+    <div class="finfo"><div class="fname">${esc(d.filename||'File')}</div>
+    <div class="fsize">${size}${noData?' • <em>offline</em>':''}</div></div>
+    ${dlBtn}
+  </div><span class="ts">${fmtTime(d.timestamp)}${d.mine?'<span class="tick" data-s="sent"> ✓</span>':''}</span>`;
+  wrap.appendChild(bbl);document.getElementById('msgs').appendChild(wrap);
+  if(!fromHist) scrollMsgs();
+  msgMap[d.id]={el:bbl,data:d};
+}
+function fileIcon(t){
+  const s=String(t).toLowerCase();
+  if(s.includes('pdf')) return '📄';
+  if(s.includes('word')||s.endsWith('.doc')||s.endsWith('.docx')) return '📝';
+  if(s.includes('excel')||s.endsWith('.xls')||s.endsWith('.xlsx')) return '📊';
+  if(s.includes('video')) return '🎬';if(s.includes('audio')) return '🎵';
+  if(s.includes('zip')||s.includes('rar')||s.includes('tar')) return '🗜️';
+  if(s.includes('text')) return '📃';return '📁';
+}
+function fmtBytes(b){
+  if(!b)return '—';
+  const u=['B','KB','MB','GB'],i=Math.min(Math.floor(Math.log(b)/Math.log(1024)),3);
+  return (b/Math.pow(1024,i)).toFixed(i?1:0)+' '+u[i];
+}
+
+function renderVoicePlaceholder(d){
+  maybeDate(d.timestamp);
+  const wrap=document.createElement('div');wrap.className='mw '+(d.mine?'me':'them');
+  const bbl=document.createElement('div');bbl.className='bbl '+(d.mine?'me':'them');
+  bbl.innerHTML=`<div style="font-size:.75rem;color:var(--dim)">🎙️ Voice message (${d.duration||0}s) <em>(not available offline)</em></div><span class="ts">${fmtTime(d.timestamp)}</span>`;
+  wrap.appendChild(bbl);document.getElementById('msgs').appendChild(wrap);
+}
+
+function recvSticker(d){d.mine=false;renderSticker(d);saveChat(d);sendD({type:'receipt',msgId:d.id,status:currentTab==='tChat'?'read':'delivered'});bumpUnread();playChime()}
+function recvImage(d){d.mine=false;renderImage(d);saveChat({...d,dataUrl:'[photo]'});sendD({type:'receipt',msgId:d.id,status:currentTab==='tChat'?'read':'delivered'});bumpUnread();playChime()}
+function recvVoice(d){d.mine=false;renderVoice(d);saveChat({...d,dataUrl:'[voice]'});sendD({type:'receipt',msgId:d.id,status:currentTab==='tChat'?'read':'delivered'});bumpUnread();playChime()}
+function recvFile(d){d.mine=false;renderFile(d);saveChat({...d,dataUrl:'[file]'});sendD({type:'receipt',msgId:d.id,status:currentTab==='tChat'?'read':'delivered'});bumpUnread();playChime()}
+function bumpUnread(){if(currentTab!=='tChat'){unread++;const b=document.getElementById('cbadge');b.textContent=unread>9?'9+':unread;b.classList.remove('hidden')}}
+
+function scrollMsgs(){const m=document.getElementById('msgs');m.scrollTop=m.scrollHeight}
+function maybeDate(ts){
+  const lbl=fmtDateLabel(ts);
+  if(lbl===lastDate)return;
+  lastDate=lbl;
+  const sep=document.createElement('div');sep.className='dsep';sep.textContent=lbl;
+  document.getElementById('msgs').appendChild(sep);
+}
+
+// Drag/paste
+document.addEventListener('paste',e=>{
+  if(currentTab!=='tChat')return;
+  const items=e.clipboardData.items;
+  for(const item of items){if(item.type.startsWith('image')){sendImage(item.getAsFile());break}}
+});
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{
+  e.preventDefault();
+  if(currentTab!=='tChat')return;
+  const files=[...e.dataTransfer.files];
+  files.forEach(f=>{if(f.type.startsWith('image')) sendImage(f)});
+});
+
+// ── CHAT HISTORY ──────────────────────────────────────────
+function saveChat(d){
+  chatHistory.push(d);
+  if(chatHistory.length>500) chatHistory=chatHistory.slice(-500);
+  sv('chat',chatHistory);
+}
+function updateChatRecord(id,patch){
+  const r=chatHistory.find(m=>m.id===id);
+  if(r) Object.assign(r,patch);
+  sv('chat',chatHistory);
+}
+function removeChatRecord(id){
+  chatHistory=chatHistory.filter(m=>m.id!==id);
+  sv('chat',chatHistory);
+}
+function renderHistory(){
+  lastDate='';
+  chatHistory.forEach(d=>{
+    switch(d.type){
+      case 'message': renderMsg(d,true);break;
+      case 'sticker': renderSticker(d,true);break;
+      case 'image': renderImage(d,true);break;
+      case 'voice': renderVoice(d,true);break;
+      case 'file': renderFile(d,true);break;
+    }
+  });
+  scrollMsgs();
+}
+function clearChat(){
+  if(!confirm('Clear all chat history? This cannot be undone.'))return;
+  chatHistory=[];sv('chat',[]);
+  document.getElementById('msgs').innerHTML='';msgMap={};lastDate='';
+  toast('Chat cleared');
+}
+
+// ── PROMISES ──────────────────────────────────────────────
+function openPromModal(){
+  openModal(`<div class="mt">🤝 New Promise</div>
+    <div class="mf"><label class="ml">Your promise to each other</label><input id="promInput" type="text" placeholder="e.g. Always choose us" autocomplete="off"></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="addPromise()">Promise 💗</button></div>`);
+  setTimeout(()=>document.getElementById('promInput')?.focus(),100);
+}
+function addPromise(){
+  const t=document.getElementById('promInput')?.value.trim();
+  if(!t){toast('Write your promise 💭');return}
+  const p={id:'p'+Date.now(),text:t,kept:false,createdAt:Date.now(),mine:true};
+  promises.push(p);sv('proms',promises);
+  sendD({type:'promise_sync',list:promises});
+  renderPromises();closeModal();
+}
+function togglePromise(id){
+  const p=promises.find(x=>x.id===id);
+  if(p){p.kept=!p.kept;sv('proms',promises);sendD({type:'promise_sync',list:promises});renderPromises()}
+}
+function deletePromise(id){
+  promises=promises.filter(x=>x.id!==id);sv('proms',promises);
+  sendD({type:'promise_sync',list:promises});renderPromises();
+}
+function handlePromiseSync(list){
+  // Merge: keep local kept states, add new ones
+  const myMap=Object.fromEntries(promises.map(p=>[p.id,p]));
+  list.forEach(p=>{if(!myMap[p.id]) promises.push(p);else if(p.kept) myMap[p.id].kept=true});
+  sv('proms',promises);renderPromises();
+}
+function renderPromises(){
+  const el=document.getElementById('plist');
+  if(!promises.length){el.innerHTML='<div class="nop2">No promises yet 💭</div>';return}
+  el.innerHTML=promises.map(p=>`<div class="pi ${p.kept?'kept':''}">
+    <button class="pck" onclick="togglePromise('${p.id}')">${p.kept?'✓':''}</button>
+    <span class="ptxt">${esc(p.text)}</span>
+    <button class="pdel" onclick="deletePromise('${p.id}')">✕</button>
+  </div>`).join('');
+}
+
+// ── COUNTDOWNS ────────────────────────────────────────────
+function openCdModal(){
+  openModal(`<div class="mt">⏳ New Countdown</div>
+    <div class="mf"><label class="ml">Event name</label><input id="cdName" type="text" placeholder="e.g. Our Anniversary" autocomplete="off"></div>
+    <div class="mf"><label class="ml">Date</label><input id="cdDate" type="date"></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="addCountdown()">Add ✨</button></div>`);
+}
+function addCountdown(){
+  const name=document.getElementById('cdName')?.value.trim();
+  const date=document.getElementById('cdDate')?.value;
+  if(!name||!date){toast('Fill in both fields');return}
+  countdowns.push({id:'cd'+Date.now(),name,date});
+  sv('cds',countdowns);renderCountdowns();closeModal();
+}
+function deleteCountdown(id){countdowns=countdowns.filter(x=>x.id!==id);sv('cds',countdowns);renderCountdowns()}
+function renderCountdowns(){
+  const el=document.getElementById('cdlist');
+  if(!countdowns.length){el.innerHTML='<div class="nop2">No countdowns yet ⏳</div>';return}
+  el.innerHTML=countdowns.map(c=>{
+    const diff=Math.ceil((new Date(c.date)-Date.now())/(86400000));
+    const abs=Math.abs(diff);
+    const unit=diff>0?'days left':diff<0?'days ago':'today!';
+    return `<div class="cdi">
+      <div class="cdd"><div class="cdn">${abs}</div><div class="cdu">${unit}</div></div>
+      <div class="cdi-info"><div class="cdi-name">${esc(c.name)}</div><div class="cdi-date">${c.date}</div></div>
+      <button class="cddel" onclick="deleteCountdown('${c.id}')">✕</button>
+    </div>`;
+  }).join('');
+}
+
+// ── MEMORIES ──────────────────────────────────────────────
+let memPhotoData='';
+function openMemModal(){
+  openModal(`<div class="mt">💝 New Memory</div>
+    <div class="mf"><label class="ml">Title</label><input id="memTitle" type="text" placeholder="e.g. Our first date" autocomplete="off"></div>
+    <div class="mf"><label class="ml">Date</label><input id="memDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div class="mf"><label class="ml">Photo (optional)</label>
+      <div class="photo-up" onclick="document.getElementById('memFile').click()">📷 Tap to add photo</div>
+      <input id="memFile" type="file" accept="image/*" style="display:none" onchange="previewMemPhoto(this)">
+      <img id="mprev">
+    </div>
+    <div class="mbtns"><button class="btn btn-g" onclick="closeModal();memPhotoData=''">Cancel</button><button class="btn btn-p" onclick="addMemory()">Save Memory 💗</button></div>`);
+  memPhotoData='';
+}
+function previewMemPhoto(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    memPhotoData=e.target.result;
+    const prev=document.getElementById('mprev');
+    if(prev){prev.src=memPhotoData;prev.classList.add('show')}
+  };
+  r.readAsDataURL(file);
+}
+function addMemory(){
+  const title=document.getElementById('memTitle')?.value.trim();
+  const date=document.getElementById('memDate')?.value;
+  if(!title){toast('Give this memory a title 💝');return}
+  memories.push({id:'m'+Date.now(),title,date:date||new Date().toISOString().slice(0,10),photo:memPhotoData});
+  sv('mems',memories);renderMemories();updateStats();closeModal();memPhotoData='';
+}
+function deleteMemory(id){if(!confirm('Delete this memory?'))return;memories=memories.filter(x=>x.id!==id);sv('mems',memories);renderMemories();updateStats()}
+function renderMemories(){
+  const g=document.getElementById('mgrid');
+  if(!memories.length){g.innerHTML='<div class="nop">No memories yet — add your first one! 📸</div>';return}
+  g.innerHTML=memories.map(m=>`<div class="mcard">
+    ${m.photo?`<img class="mph" src="${m.photo}" onclick="openIv('${m.photo}')">`:
+    `<div class="mpph">${['💕','🌸','✨','🌹','💫','🥂','🎁','🌈'][Math.abs(m.id.charCodeAt(1))%8]}</div>`}
+    <div class="mb">
+      <div class="mt">${esc(m.title)}</div>
+      <div class="md">${m.date}</div>
+    </div>
+  </div>`).join('');
+}
+
+// ── DAILY QUESTION ────────────────────────────────────────
+function loadDailyQ(){
+  const day=Math.floor(Date.now()/86400000);
+  const q=DQS[day%DQS.length];
+  document.getElementById('dqq').textContent=q;
+  const today=new Date().toISOString().slice(0,10);
+  const dd=dailyData[today]||{};
+  if(dd.myAns) document.getElementById('myAns').value=dd.myAns;
+  if(dd.pAns){
+    document.getElementById('pAnsBox').classList.remove('hidden');
+    document.getElementById('pAns').textContent=dd.pAns;
+    document.getElementById('pAnsLabel').textContent=partnerName||'Partner';
+  }
+}
+function sendAnswer(){
+  const ans=document.getElementById('myAns').value.trim();
+  if(!ans){toast('Write your answer first 💭');return}
+  const today=new Date().toISOString().slice(0,10);
+  if(!dailyData[today]) dailyData[today]={};
+  dailyData[today].myAns=ans;sv('daily',dailyData);
+  sendD({type:'daily_answer',answer:ans,date:today});
+  toast('Answer sent 💗');
+}
+function handleDailyAnswer(d){
+  if(!dailyData[d.date]) dailyData[d.date]={};
+  dailyData[d.date].pAns=d.answer;sv('daily',dailyData);
+  const today=new Date().toISOString().slice(0,10);
+  if(d.date===today){
+    document.getElementById('pAnsBox').classList.remove('hidden');
+    document.getElementById('pAns').textContent=d.answer;
+    document.getElementById('pAnsLabel').textContent=partnerName||'Partner';
+  }
+  toast(partnerName+' answered the daily question! 💬');
+}
+
+// ── OUR SONG ──────────────────────────────────────────────
+function openSongModal(){
+  openModal(`<div class="mt">🎵 Our Song</div>
+    <div class="mf"><label class="ml">Song title</label><input id="songTitle" type="text" placeholder="e.g. Perfect" value="${esc(ourSong?.title||'')}" autocomplete="off"></div>
+    <div class="mf"><label class="ml">Artist</label><input id="songArtist" type="text" placeholder="e.g. Ed Sheeran" value="${esc(ourSong?.artist||'')}" autocomplete="off"></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="saveSong()">Save 🎶</button></div>`);
+}
+function saveSong(){
+  const t=document.getElementById('songTitle')?.value.trim();
+  const a=document.getElementById('songArtist')?.value.trim();
+  if(!t){toast('Enter a song title');return}
+  ourSong={title:t,artist:a};sv('song',ourSong);renderSong();closeModal();
+}
+function renderSong(){
+  const el=document.getElementById('songDisp');
+  if(!ourSong){el.innerHTML='<div class="nosong" onclick="openSongModal()">Tap to set your song 🎶</div>';return}
+  el.innerHTML=`<div class="songd"><div class="songi">🎵</div>
+    <div class="song-info"><div class="song-t">${esc(ourSong.title)}</div><div class="song-a">${esc(ourSong.artist||'')}</div></div>
+  </div>`;
+}
+
+// ── TOGETHER SINCE ────────────────────────────────────────
+function openTsModal(){
+  openModal(`<div class="mt">💫 Together Since</div>
+    <div class="mf"><label class="ml">When did you get together?</label><input id="tsInput" type="date" value="${togetherSince||''}"></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="saveTs()">Save 💗</button></div>`);
+}
+function saveTs(){
+  const v=document.getElementById('tsInput')?.value;
+  if(!v){toast('Pick a date');return}
+  togetherSince=v;sv('ts',v);updateTogetherDays();closeModal();
+}
+function updateTogetherDays(){
+  if(!togetherSince){document.getElementById('tdDays').textContent='—';document.getElementById('tgdate').textContent='Set your anniversary →';return}
+  const days=Math.floor((Date.now()-new Date(togetherSince))/(86400000));
+  document.getElementById('tdDays').textContent=days;
+  document.getElementById('tgdate').textContent='Since '+togetherSince+' • tap to change';
+  document.getElementById('statDays').textContent=days;
+}
+function updateStats(){
+  document.getElementById('statMsgs').textContent=totalMsgs>999?Math.floor(totalMsgs/1000)+'k':totalMsgs;
+  document.getElementById('statMems').textContent=memories.length;
+  updateTogetherDays();
+}
+
+// ── SETTINGS ──────────────────────────────────────────────
+function openNameModal(){
+  openModal(`<div class="mt">Your Name</div>
+    <div class="mf"><input id="nameInput" type="text" value="${esc(myName)}" autocomplete="off"></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="saveName()">Save</button></div>`);
+}
+function saveName(){
+  const v=document.getElementById('nameInput')?.value.trim();
+  if(!v)return;myName=v;sv('name',v);
+  document.getElementById('myOrbName').textContent=v;
+  document.getElementById('setMyName').textContent=v;
+  sendD({type:'hello',name:v,mood:myMood,role:myRole});closeModal();
+}
+function openPNameModal(){
+  openModal(`<div class="mt">Partner Name</div>
+    <div class="mf"><input id="pnInput" type="text" value="${esc(partnerName)}" autocomplete="off"></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="savePName()">Save</button></div>`);
+}
+function savePName(){
+  const v=document.getElementById('pnInput')?.value.trim();
+  if(!v)return;partnerName=v;sv('pname',v);
+  document.getElementById('pName').textContent=v;
+  document.getElementById('pOrbName').textContent=v;
+  document.getElementById('setPartnerName').textContent=v;
+  closeModal();
+}
+function copySoulKey(){navigator.clipboard?.writeText(soulKey).then(()=>toast('Soul key copied! 🔑')).catch(()=>toast('Key: '+soulKey))}
+function resetAll(){
+  if(!confirm('Reset everything? This will delete all data and unpair this device.'))return;
+  localStorage.clear();location.reload();
+}
+
+// ── VIDEO CALL ─────────────────────────────────────────────
+let callVideoMode=true;
+let isMuted=false,isCamOff=false,isSpeakerOn=false,isScreenSharing=false;
+let callStartTime=null,callTimerIv=null;
+let pendingCall=null;
+
+function startCall(){callVideoMode=true;initiateCall()}
+function startVoiceCall(){callVideoMode=false;initiateCall()}
+
+function initiateCall(){
+  if(!connected){toast('Partner is offline 💔');return}
+  if(isInCall){toast('Already in a call');return}
+  sendD({type:'ring',name:myName,video:callVideoMode});
+  openCallUI('ringing');
+}
+
+function openCallUI(status){
+  document.getElementById('call').classList.remove('hidden');
+  document.getElementById('callPname').textContent=partnerName||'—';
+  document.getElementById('callBgName').textContent=partnerName||'—';
+  setCallStat(status);
+  // Show/hide buttons
+  const isMobile=/Mobi|Android/i.test(navigator.userAgent);
+  document.getElementById('flipBtn').style.display=isMobile?'':'none';
+  document.getElementById('scrBtn').style.display=(!isMobile&&navigator.mediaDevices?.getDisplayMedia)?'':'none';
+  // Reset button labels/state
+  isMuted=false;isCamOff=false;
+  document.getElementById('muteBtn').classList.remove('muted');
+  document.getElementById('camBtn').classList.remove('cam-off');
+  document.getElementById('muteBtn').querySelector('.cbi').textContent='🎤';
+  document.getElementById('muteBtn').querySelector('.cbl').textContent='Mute';
+  document.getElementById('camBtn').querySelector('.cbi').textContent='📹';
+  document.getElementById('camBtn').querySelector('.cbl').textContent='Camera';
+  document.getElementById('callBg').classList.remove('hidden');
+}
+
+function setCallStat(status){
+  const sub=document.getElementById('callSub');
+  const timer=document.getElementById('callTimer');
+  if(status==='connected'){
+    sub.classList.add('hidden');timer.classList.remove('hidden');
+    startCallTimer();
+  } else {
+    sub.classList.remove('hidden');timer.classList.add('hidden');
+    sub.textContent=status==='ringing'?'Ringing…':status==='connecting'?'Connecting…':'Reconnecting…';
+  }
+}
+
+function startCallTimer(){
+  callStartTime=Date.now();
+  clearInterval(callTimerIv);
+  function tick(){
+    const e=Math.floor((Date.now()-callStartTime)/1000);
+    const str=Math.floor(e/60)+':'+String(e%60).padStart(2,'0');
+    const t=document.getElementById('callTimer');if(t)t.textContent=str;
+    const mt=document.getElementById('miniTimer');if(mt)mt.textContent=str;
+  }
+  callTimerIv=setInterval(tick,1000);
+}
+
+function showIncomingData(d){
+  callVideoMode=d.video!==false;
+  document.getElementById('incType').textContent=callVideoMode?'📹 Video Call':'📞 Voice Call';
+  document.getElementById('incName').textContent=d.name||partnerName;
+  document.getElementById('inc').classList.remove('hidden');
+  playRing();
+}
+function showIncoming(mediaC){
+  pendingCall=mediaC;
+  document.getElementById('incType').textContent='📹 Video Call';
+  document.getElementById('incName').textContent=partnerName||'—';
+  document.getElementById('inc').classList.remove('hidden');
+  playRing();
+}
+
+function acceptCall(){
+  stopRing();
+  document.getElementById('inc').classList.add('hidden');
+  sendD({type:'ring_accept'});
+  startCallMedia(true);
+}
+function declineCall(){
+  stopRing();
+  document.getElementById('inc').classList.add('hidden');
+  if(pendingCall){pendingCall.close();pendingCall=null}
+  sendD({type:'ring_decline'});
+}
+
+async function startCallMedia(isCallee){
+  openCallUI('connecting');
+  const constraints={audio:true,video:callVideoMode?{facingMode,width:{ideal:1280},height:{ideal:720}}:false};
+  try{
+    localStream=await navigator.mediaDevices.getUserMedia(constraints);
+    document.getElementById('locV').srcObject=localStream;
+    updateCallBg();
+    if(isCallee&&pendingCall){
+      pendingCall.answer(localStream);wireMedia(pendingCall);pendingCall=null;
+    } else if(!isCallee){
+      const mc=peer.call(theirPeerId(),localStream);wireMedia(mc);
+    }
+    isInCall=true;
+  }catch(e){toast('Camera/mic error: '+e.message);hideCall()}
+}
+
+function wireMedia(mc){
+  mediaConn=mc;
+  mc.on('iceStateChanged',state=>{
+    const q=document.getElementById('callQual');
+    if(state==='connected'||state==='completed'){q.style.color='#4cd964';q.title='Connection: Good'}
+    else if(state==='disconnected'){q.style.color='#ff9f0a';q.title='Unstable';setCallStat('reconnecting')}
+    else if(state==='failed'){q.style.color='#ff3b30';q.title='Connection lost'}
+  });
+  mc.on('stream',s=>{
+    const rv=document.getElementById('remV');
+    rv.srcObject=s;
+    rv.volume=1.0;
+    rv.muted=false;
+    // Try playing — if blocked by autoplay policy, show unlock overlay
+    const p=rv.play();
+    if(p!==undefined){
+      p.catch(()=>showAudioUnlock());
+    }
+    const rm=document.getElementById('remVMini');
+    if(rm){rm.srcObject=s;rm.muted=false;rm.play().catch(()=>{})}
+    setCallStat('connected');
+    updateCallBg();
+  });
+  mc.on('close',()=>{if(isInCall){toast('Call ended 📵');hideCall()}});
+  mc.on('error',()=>{if(isInCall){toast('Call error');hideCall()}});
+}
+
+function showAudioUnlock(){
+  if(document.getElementById('audioUnlock')) return;
+  const ov=document.createElement('div');
+  ov.id='audioUnlock';
+  ov.style.cssText='position:absolute;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);cursor:pointer;backdrop-filter:blur(4px)';
+  ov.innerHTML='<div style="text-align:center;color:#fff;padding:1.5rem;background:rgba(255,107,157,.15);border:1px solid rgba(255,107,157,.3);border-radius:20px"><div style="font-size:2.5rem">🔊</div><div style="font-size:1rem;font-weight:700;margin:.5rem 0">Tap to enable audio</div><div style="font-size:.75rem;color:rgba(255,255,255,.6)">Browser requires a tap to play audio</div></div>';
+  ov.onclick=()=>{
+    const rv=document.getElementById('remV');
+    rv.muted=false;rv.volume=1.0;rv.play().catch(()=>{});
+    ov.remove();
+  };
+  document.getElementById('call').appendChild(ov);
+}
+
+function updateCallBg(){
+  const hasVid=callVideoMode&&!isCamOff&&(document.getElementById('remV').srcObject?.getVideoTracks()?.length||0)>0;
+  document.getElementById('callBg').classList.toggle('hidden',hasVid);
+}
+
+function endCall(){
+  clearInterval(callTimerIv);callTimerIv=null;callStartTime=null;
+  sendD({type:'call_end'});
+  mediaConn?.close();
+  localStream?.getTracks().forEach(t=>t.stop());
+  localStream=null;isInCall=false;isScreenSharing=false;
+  hideCall();
+}
+function hideCall(){
+  clearInterval(callTimerIv);callTimerIv=null;callStartTime=null;
+  isInCall=false;isScreenSharing=false;
+  ['call','callMini','inc'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+  const lv=document.getElementById('locV');
+  if(lv?.srcObject){lv.srcObject.getTracks().forEach(t=>t.stop());lv.srcObject=null}
+  document.getElementById('remV').srcObject=null;
+  const rm=document.getElementById('remVMini');if(rm)rm.srcObject=null;
+  document.getElementById('callBg')?.classList.remove('hidden');
+  document.getElementById('ssInd')?.classList.add('hidden');
+  document.getElementById('audioUnlock')?.remove();
+  document.getElementById('callQual').style.color='#4cd964';
+  isMuted=false;isCamOff=false;isSpeakerOn=false;
+}
+
+function minimizeCall(){
+  document.getElementById('call').classList.add('hidden');
+  document.getElementById('callMini').classList.remove('hidden');
+  const s=document.getElementById('remV').srcObject;
+  const rm=document.getElementById('remVMini');
+  if(s&&rm){rm.srcObject=s;rm.muted=false;rm.play().catch(()=>{})}
+  initMiniDrag();
+}
+function maximizeCall(){
+  document.getElementById('callMini').classList.add('hidden');
+  document.getElementById('call').classList.remove('hidden');
+}
+function callToChat(){
+  minimizeCall();
+  showTab('tChat',document.getElementById('nb1'),1);
+}
+
+function toggleMute(){
+  isMuted=!isMuted;
+  localStream?.getAudioTracks().forEach(t=>t.enabled=!isMuted);
+  const btn=document.getElementById('muteBtn');
+  btn.querySelector('.cbi').textContent=isMuted?'🔇':'🎤';
+  btn.querySelector('.cbl').textContent=isMuted?'Unmute':'Mute';
+  btn.classList.toggle('muted',isMuted);
+}
+function toggleCam(){
+  isCamOff=!isCamOff;
+  localStream?.getVideoTracks().forEach(t=>t.enabled=!isCamOff);
+  const btn=document.getElementById('camBtn');
+  btn.querySelector('.cbi').textContent=isCamOff?'🚫':'📹';
+  btn.querySelector('.cbl').textContent=isCamOff?'Show Cam':'Camera';
+  btn.classList.toggle('cam-off',isCamOff);
+  updateCallBg();
+}
+function toggleSpeaker(){
+  isSpeakerOn=!isSpeakerOn;
+  const btn=document.getElementById('spkBtn');
+  btn.querySelector('.cbi').textContent=isSpeakerOn?'🔊':'🔈';
+  btn.querySelector('.cbl').textContent=isSpeakerOn?'Speaker':'Earpiece';
+  btn.classList.toggle('actv',isSpeakerOn);
+  const rv=document.getElementById('remV');
+  if(rv.setSinkId) rv.setSinkId(isSpeakerOn?'default':'').catch(()=>{});
+}
+async function flipCamera(){
+  facingMode=facingMode==='user'?'environment':'user';
+  try{
+    const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode},audio:false});
+    const[nv]=ns.getVideoTracks();
+    localStream?.getVideoTracks().forEach(t=>{t.stop();localStream.removeTrack(t)});
+    localStream?.addTrack(nv);
+    document.getElementById('locV').srcObject=localStream;
+    const sender=mediaConn?.peerConnection?.getSenders().find(s=>s.track?.kind==='video');
+    await sender?.replaceTrack(nv);
+  }catch(e){toast('Flip failed')}
+}
+async function toggleScreenShare(){
+  if(isScreenSharing){
+    isScreenSharing=false;
+    const btn=document.getElementById('scrBtn');
+    btn.querySelector('.cbi').textContent='🖥️';btn.querySelector('.cbl').textContent='Share';
+    btn.classList.remove('actv');
+    document.getElementById('ssInd').classList.add('hidden');
+    try{
+      const s=await navigator.mediaDevices.getUserMedia({video:{facingMode},audio:false});
+      const[v]=s.getVideoTracks();
+      localStream?.getVideoTracks().forEach(t=>{t.stop();localStream.removeTrack(t)});
+      localStream?.addTrack(v);
+      document.getElementById('locV').srcObject=localStream;
+      const sender=mediaConn?.peerConnection?.getSenders().find(s=>s.track?.kind==='video');
+      await sender?.replaceTrack(v);
+    }catch{}
+    return;
+  }
+  if(!navigator.mediaDevices?.getDisplayMedia){toast('Screen share not supported on this device');return}
+  try{
+    const ss=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+    const[sv]=ss.getVideoTracks();
+    isScreenSharing=true;
+    const btn=document.getElementById('scrBtn');
+    btn.querySelector('.cbi').textContent='🔴';btn.querySelector('.cbl').textContent='Stop';
+    btn.classList.add('actv');
+    document.getElementById('ssInd').classList.remove('hidden');
+    localStream?.getVideoTracks().forEach(t=>{t.stop();localStream.removeTrack(t)});
+    localStream?.addTrack(sv);
+    document.getElementById('locV').srcObject=localStream;
+    const sender=mediaConn?.peerConnection?.getSenders().find(s=>s.track?.kind==='video');
+    await sender?.replaceTrack(sv);
+    sv.onended=()=>{if(isScreenSharing)toggleScreenShare()};
+  }catch(e){if(e.name!=='NotAllowedError')toast('Screen share failed');isScreenSharing=false}
+}
+
+// Draggable windows
+function initDrag(elId){
+  const el=document.getElementById(elId);
+  if(!el)return;
+  let drag=false,ox=0,oy=0;
+  const gp=e=>{const t=e.touches?.[0]||e;return{x:t.clientX,y:t.clientY}};
+  const dn=e=>{drag=true;const p=gp(e),r=el.getBoundingClientRect();ox=p.x-r.left;oy=p.y-r.top;el.style.transition='none'};
+  const mv=e=>{
+    if(!drag)return;e.preventDefault();
+    const p=gp(e);
+    el.style.right='auto';el.style.bottom='auto';
+    el.style.left=Math.max(0,Math.min(window.innerWidth-el.offsetWidth,p.x-ox))+'px';
+    el.style.top=Math.max(0,Math.min(window.innerHeight-el.offsetHeight,p.y-oy))+'px';
+  };
+  const up=()=>{drag=false;el.style.transition=''};
+  el.addEventListener('mousedown',dn);el.addEventListener('touchstart',dn,{passive:true});
+  document.addEventListener('mousemove',mv);document.addEventListener('touchmove',mv,{passive:false});
+  document.addEventListener('mouseup',up);document.addEventListener('touchend',up);
+}
+function initMiniDrag(){initDrag('callMini')}
+function initPipDrag(){initDrag('locVWrap')}
+
+// ── IMAGE VIEWER ──────────────────────────────────────────
+function openIv(src){document.getElementById('ivImg').src=src;document.getElementById('iv').classList.remove('hidden')}
+function closeIv(){document.getElementById('iv').classList.add('hidden')}
+
+// ── MODAL ─────────────────────────────────────────────────
+function openModal(html){
+  document.getElementById('ms').innerHTML=html;
+  document.getElementById('mo').classList.remove('hidden');
+}
+function closeModal(){document.getElementById('mo').classList.add('hidden')}
+document.getElementById('mo').addEventListener('click',e=>{if(e.target===document.getElementById('mo'))closeModal()});
+
+// ── SOUND ─────────────────────────────────────────────────
+let ringInterval=null;
+function playChime(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const o1=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+    o1.connect(g);o2.connect(g);g.connect(ctx.destination);
+    o1.frequency.value=880;o2.frequency.value=1100;
+    g.gain.setValueAtTime(.15,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.4);
+    o1.start();o2.start();o1.stop(ctx.currentTime+.4);o2.stop(ctx.currentTime+.4);
+  }catch{}
+}
+function playRingTone(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const notes=[523,659,784,659]; // C E G E
+    let t=ctx.currentTime;
+    notes.forEach((freq,i)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.frequency.value=freq;o.type='sine';
+      g.gain.setValueAtTime(0,t+i*.18);
+      g.gain.linearRampToValueAtTime(.2,t+i*.18+.04);
+      g.gain.exponentialRampToValueAtTime(.001,t+i*.18+.17);
+      o.start(t+i*.18);o.stop(t+i*.18+.2);
+    });
+  }catch{}
+}
+function playRing(){playRingTone();ringInterval=setInterval(playRingTone,2200)}
+function stopRing(){clearInterval(ringInterval)}
+
+// ── TOAST ─────────────────────────────────────────────────
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ── STARS BACKGROUND ──────────────────────────────────────
+function buildStars(){
+  const sb=document.getElementById('sb');
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');s.className='st';
+    const sz=Math.random()*2.5+.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s;opacity:${Math.random()*.5+.05}`;
+    sb.appendChild(s);
+  }
+}
+
+// ── MARKDOWN ──────────────────────────────────────────────
+function renderMd(t){
+  let s=esc(t);
+  s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s=s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g,'<em>$1</em>');
+  s=s.replace(/~~(.+?)~~/g,'<s>$1</s>');
+  return s;
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+// ── TIME UTILS ────────────────────────────────────────────
+function fmtTime(ts){const d=new Date(ts);return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')}
+function fmtDateLabel(ts){
+  const d=new Date(ts);const t=new Date();
+  const ds=d.toDateString();
+  if(ds===t.toDateString())return 'Today';
+  const y=new Date(t);y.setDate(t.getDate()-1);
+  if(ds===y.toDateString())return 'Yesterday';
+  return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+}
+
+// ── KEYBOARD HANDLING (Android) ───────────────────────────
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',()=>{
+    const kb=window.innerHeight-window.visualViewport.height;
+    document.getElementById('cia').style.transform=kb>50?`translateY(-${kb}px)`:'';
+  });
+}
+
+// ── BOOT ──────────────────────────────────────────────────
+if(soulKey&&myRole&&myName){
+  launchApp();initPeer();
+} else {
+  document.getElementById('s0').classList.remove('hidden');
+}
+
+// Render song and together on boot
+renderSong();
+</script>
+</body>
+</html>
