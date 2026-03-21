@@ -320,6 +320,57 @@ a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;
 #iv{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center}
 #iv img{max-width:100%;max-height:100%;object-fit:contain}
 #iv button{position:absolute;top:max(.9rem,env(safe-area-inset-top));right:1rem;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:1.3rem;width:38px;height:38px;border-radius:50%;cursor:pointer}
+/* Search bar */
+#searchBar{background:rgba(4,0,10,.97);border-bottom:1px solid var(--border);padding:.5rem .9rem;display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+#searchInp{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:15px;padding:.38rem .8rem;outline:none}
+#searchInp:focus{border-color:var(--rose)}
+#searchBar button{background:none;border:none;color:var(--dim);font-size:1.1rem;cursor:pointer;padding:.2rem .4rem}
+.msg-hi{background:rgba(255,209,102,.15);border-radius:4px}
+/* Streak */
+.streak-card{width:100%;background:linear-gradient(135deg,rgba(255,107,157,.1),rgba(199,125,255,.1));border:1px solid rgba(255,107,157,.22);border-radius:18px;padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem}
+.streak-icon{font-size:2.2rem;line-height:1}
+.streak-info{flex:1}
+.streak-num{font-size:1.4rem;font-weight:900;background:linear-gradient(90deg,var(--rose),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.streak-lbl{font-size:.68rem;color:var(--dim);margin-top:.05rem}
+.streak-btn{background:rgba(255,107,157,.15);border:1px solid rgba(255,107,157,.3);border-radius:50px;color:var(--rose);font-size:.75rem;font-weight:600;padding:.4rem .9rem;cursor:pointer;transition:all .2s;white-space:nowrap}
+.streak-btn.done{background:rgba(255,107,157,.3);color:#fff}
+.streak-btn:active{transform:scale(.94)}
+/* Love letter */
+#llovl{position:fixed;inset:0;z-index:195;background:rgba(4,0,10,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;padding-top:calc(1.5rem + env(safe-area-inset-top))}
+.ll-card{background:linear-gradient(135deg,rgba(255,107,157,.12),rgba(199,125,255,.12));border:1px solid rgba(255,107,157,.3);border-radius:24px;padding:1.8rem 1.5rem;width:100%;max-width:380px;display:flex;flex-direction:column;gap:.9rem}
+.ll-title{text-align:center;font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--rose),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ll-from{font-size:.7rem;color:var(--dim);text-align:center;margin-top:-.4rem}
+.ll-textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,107,157,.2);border-radius:14px;color:var(--text);padding:.8rem 1rem;font-size:15px;resize:none;min-height:130px;font-family:inherit;line-height:1.6;outline:none}
+.ll-textarea:focus{border-color:var(--rose)}
+.ll-recv{white-space:pre-wrap;font-size:.9rem;line-height:1.7;color:var(--text);padding:.3rem 0;min-height:80px}
+/* Incoming love letter overlay */
+#llrecv{position:fixed;inset:0;z-index:196;background:rgba(4,0,10,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;padding-top:calc(1.5rem + env(safe-area-inset-top))}
+@keyframes llenv{0%{transform:scale(0.4) rotate(-8deg);opacity:0}60%{transform:scale(1.08) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.ll-recv-card{animation:llenv .5s var(--ease) forwards;background:linear-gradient(135deg,rgba(255,107,157,.14),rgba(199,125,255,.14));border:1px solid rgba(255,107,157,.35);border-radius:24px;padding:2rem 1.5rem;width:100%;max-width:380px;display:flex;flex-direction:column;gap:.8rem;text-align:center}
+/* Confetti */
+.confetti-piece{position:fixed;top:-10px;border-radius:2px;animation:cf linear forwards;pointer-events:none;z-index:9998}
+@keyframes cf{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+/* Milestone overlay */
+#msOv{position:fixed;inset:0;z-index:9997;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.ms-badge{background:linear-gradient(135deg,rgba(255,107,157,.22),rgba(199,125,255,.22));border:1px solid rgba(255,107,157,.45);border-radius:28px;padding:1.8rem 2.2rem;text-align:center;pointer-events:auto;backdrop-filter:blur(20px);animation:mspop .6s var(--ease) forwards}
+@keyframes mspop{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.ms-icon{font-size:3rem;margin-bottom:.4rem}
+.ms-title{font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,var(--rose),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ms-sub{font-size:.8rem;color:var(--dim);margin-top:.25rem}
+/* Bucket list (reuses promise styles) */
+/* Love Language */
+.ll-lang-grid{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.3rem}
+.llg-item{display:flex;align-items:center;gap:.4rem;padding:.5rem .85rem;background:var(--card);border:1px solid var(--border);border-radius:50px;cursor:pointer;font-size:.78rem;transition:all .2s}
+.llg-item.sel{background:rgba(255,107,157,.15);border-color:var(--rose);color:var(--rose)}
+.llg-item:active{transform:scale(.93)}
+/* Whisper room */
+.whisper-ind{position:fixed;bottom:calc(5.5rem + env(safe-area-inset-bottom));left:1rem;z-index:148;background:rgba(18,0,30,.9);border:1px solid rgba(199,125,255,.35);border-radius:14px;padding:.4rem .8rem;display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--violet);backdrop-filter:blur(12px)}
+.whisper-dot{width:8px;height:8px;border-radius:50%;background:var(--violet);animation:pdot 1.2s ease-in-out infinite}
+/* Disappearing messages */
+.dis-timer{font-size:.58rem;color:var(--gold);margin-left:.25rem}
+.dis-badge{background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.3);border-radius:50px;padding:.18rem .5rem;font-size:.6rem;color:var(--gold);margin-bottom:.2rem;display:inline-block}
+#disMode{background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.25);border-radius:50px;color:var(--gold);font-size:.7rem;padding:.22rem .6rem;cursor:pointer;white-space:nowrap;border-width:1px;font-family:inherit}
+#disMode.off{opacity:.5}
 </style>
 </head>
 <body>
@@ -370,17 +421,22 @@ a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;
       </div>
     </div>
     <div id="hdrBtns">
+      <button class="hb" onclick="toggleSearch()" id="searchToggle">🔍</button>
       <button class="hb" onclick="startCall()">📞</button>
       <button class="hb" onclick="showTab('tSpace',this,3)">⚙️</button>
     </div>
   </header>
+  <div id="searchBar" class="hidden">
+    <input id="searchInp" type="search" placeholder="Search messages…" oninput="doSearch(this.value)" autocomplete="off">
+    <button onclick="closeSearch()">✕</button>
+  </div>
 
   <div id="tc">
     <!-- HOME -->
     <div id="tHome" class="tp active">
       <div class="presence">
         <div class="porb">
-          <div class="orb-ring" id="myOrb"><div class="orb-av" id="myAv">🌟</div></div>
+          <div class="orb-ring" id="myOrb" onclick="openAvatarPicker()" style="cursor:pointer"><div class="orb-av" id="myAv">🌟</div></div>
           <div class="orb-name" id="myOrbName">You</div>
           <div class="orb-mood" id="myOrbMood"></div>
         </div>
@@ -400,7 +456,7 @@ a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;
         <div class="sec-t">How are you feeling?</div>
         <div class="mood-grid" id="moodGrid"></div>
       </div>
-      <div class="hacts">
+      <div class="hacts" style="flex-wrap:wrap">
         <div class="abt" id="nudgeBtn" onclick="sendNudge()">
           <div class="ai">🤍</div><div class="al">Thinking of You</div>
         </div>
@@ -410,6 +466,20 @@ a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;
         <div class="abt" onclick="startVoiceCall()">
           <div class="ai">📞</div><div class="al">Voice Call</div>
         </div>
+        <div class="abt" onclick="openLoveLetter()">
+          <div class="ai">💌</div><div class="al">Love Letter</div>
+        </div>
+        <div class="abt" id="whisperBtn" onclick="toggleWhisper()">
+          <div class="ai">🤫</div><div class="al">Whisper</div>
+        </div>
+      </div>
+      <div class="streak-card" id="streakCard">
+        <div class="streak-icon" id="streakIcon">🔥</div>
+        <div class="streak-info">
+          <div class="streak-num" id="streakNum">0</div>
+          <div class="streak-lbl">Day streak together</div>
+        </div>
+        <button class="streak-btn" id="checkinBtn" onclick="doCheckin()">Check In 💗</button>
       </div>
       <div class="stats" id="statsBar">
         <div class="sv"><div class="sn" id="statDays">—</div><div class="sl">Days Together</div></div>
@@ -430,6 +500,7 @@ a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;
           <div style="position:relative;flex:1;display:flex;align-items:flex-end;gap:.45rem">
             <button class="cab cab-g" onclick="toggleEmoji()">😊</button>
             <button class="cab cab-g" onclick="document.getElementById('fInput').click()" title="Send file">📎</button>
+            <button id="disMode" class="off" onclick="cycleDis()" title="Disappearing messages">⏱️ Off</button>
             <input id="fInput" type="file" style="display:none" onchange="handleFileInput(this)">
             <textarea id="ci" rows="1" placeholder="Say something sweet…" oninput="onType()" onkeydown="onKey(event)"></textarea>
             <div id="ep">
@@ -457,6 +528,10 @@ a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;
         <div class="sh"><div class="stl">⏳ Countdowns</div><button class="addb" onclick="openCdModal()">+</button></div>
         <div class="cdlist" id="cdlist"></div>
       </div>
+      <div>
+        <div class="sh"><div class="stl">🪣 Bucket List</div><button class="addb" onclick="openBucketModal()">+</button></div>
+        <div class="plist" id="bucketList"><div class="nop2">Things to do together 🌍</div></div>
+      </div>
     </div>
 
     <!-- SPACE -->
@@ -481,6 +556,14 @@ a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;
       <div class="songc">
         <div class="sh" style="margin-bottom:.6rem"><div class="stl">🎵 Our Song</div><button class="song-edit" onclick="openSongModal()">✏️</button></div>
         <div id="songDisp"><div class="nosong" onclick="openSongModal()">Tap to set your song 🎶</div></div>
+      </div>
+      <div>
+        <div class="sh" style="margin-bottom:.6rem"><div class="stl">💞 Love Languages</div></div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1rem">
+          <div style="font-size:.72rem;color:var(--dim);margin-bottom:.5rem">Your love language</div>
+          <div class="ll-lang-grid" id="myLangGrid"></div>
+          <div style="font-size:.72rem;color:var(--dim);margin:.8rem 0 .3rem" id="pLangRow"></div>
+        </div>
       </div>
       <div>
         <div class="sh" style="margin-bottom:.6rem"><div class="stl">⚙️ Settings</div></div>
@@ -536,6 +619,9 @@ a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;
       <button class="cbtn end" onclick="endCall()"><span class="cbi">📵</span></button>
       <button class="cbtn" onclick="callToChat()"><span class="cbi">💬</span><span class="cbl">Chat</span></button>
     </div>
+    <div class="cc-row">
+      <button class="cbtn" onclick="photoBoothSnap()"><span class="cbi">📸</span><span class="cbl">Snap</span></button>
+    </div>
   </div>
 </div>
 
@@ -563,6 +649,43 @@ a.fdl{background:var(--rose);color:#fff;border-radius:8px;padding:.22rem .55rem;
   </div>
 </div>
 
+<!-- LOVE LETTER COMPOSE -->
+<div id="llovl" class="hidden">
+  <div class="ll-card">
+    <div class="ll-title">💌 Love Letter</div>
+    <div class="ll-from" id="llFrom"></div>
+    <textarea class="ll-textarea" id="llText" placeholder="Write something from your heart… ❤️" rows="5"></textarea>
+    <div style="display:flex;gap:.7rem">
+      <button class="btn btn-g" style="flex:1" onclick="closeLoveLetter()">Cancel</button>
+      <button class="btn btn-p" style="flex:1" onclick="sendLoveLetter()">Send 💌</button>
+    </div>
+  </div>
+</div>
+<!-- LOVE LETTER RECEIVED -->
+<div id="llrecv" class="hidden">
+  <div class="ll-recv-card">
+    <div style="font-size:3rem">💌</div>
+    <div class="ll-title" id="llrecvFrom">A letter for you</div>
+    <div style="height:1px;background:rgba(255,107,157,.2)"></div>
+    <div class="ll-recv" id="llrecvText"></div>
+    <button class="btn btn-p" style="width:100%" onclick="document.getElementById('llrecv').classList.add('hidden')">Close 💗</button>
+  </div>
+</div>
+<!-- MILESTONE OVERLAY -->
+<div id="msOv" class="hidden">
+  <div class="ms-badge" id="msBadge">
+    <div class="ms-icon" id="msIcon">🎉</div>
+    <div class="ms-title" id="msTitle">Milestone!</div>
+    <div class="ms-sub" id="msSub"></div>
+    <button class="btn btn-p" style="margin-top:.9rem;width:100%" onclick="document.getElementById('msOv').classList.add('hidden')">Celebrate 🎊</button>
+  </div>
+</div>
+<!-- WHISPER INDICATOR -->
+<div id="whisperInd" class="whisper-ind hidden">
+  <div class="whisper-dot"></div>
+  <span>Whispering…</span>
+  <button style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:.85rem" onclick="endWhisper()">✕</button>
+</div>
 <!-- MODAL -->
 <div id="mo" class="hidden" onclick="e => { if(e.target===this) closeModal() }">
   <div class="ms" id="ms"></div>
@@ -598,6 +721,7 @@ let unread=0, lastPing=0;
 let typingTimer=null, theirTyping=false;
 let replyTarget=null, facingMode='user';
 let recorder=null, recChunks=[], isRec=false;
+let isTyping=false;
 let currentTab='tHome', msgIdCounter=ld('mid',0);
 let msgMap={}; // id -> {el, data}
 
@@ -714,6 +838,17 @@ function initPeer(){
   });
   peer.on('connection',conn=>wireData(conn));
   peer.on('call',c=>{
+    if(c.metadata?.whisper){
+      // Whisper room incoming call
+      navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(s=>{
+        c.answer(s);whisperStream=s;wireWhisper(c);isWhispering=true;
+        document.getElementById('whisperInd').classList.remove('hidden');
+        document.getElementById('whisperBtn').querySelector('.ai').textContent='🔴';
+        document.getElementById('whisperBtn').querySelector('.al').textContent='End Whisper';
+        toast('Whisper room joined 🤫');
+      }).catch(()=>c.close());
+      return;
+    }
     if(isInCall){c.close();return}
     showIncoming(c);
   });
@@ -738,7 +873,7 @@ function wireData(conn){
     connected=true;pOnline=true;lastPing=Date.now();
     clearInterval(pingIv);
     pingIv=setInterval(()=>{if(dataConn?.open)sendD({type:'ping'})},15000);
-    sendD({type:'hello',name:myName,mood:myMood,role:myRole});
+    sendD({type:'hello',name:myName,mood:myMood,role:myRole,avatar:myAvatar,lang:myLang});
     updatePresence();
     toast(partnerName?partnerName+' is here 💗':'Connected 💗');
   });
@@ -779,6 +914,8 @@ function handleData(d){
     case 'hello':
       partnerName=d.name;sv('pname',d.name);
       partnerMood=d.mood;sv('pmood',d.mood);
+      if(d.avatar){document.getElementById('pAv').textContent=d.avatar;sv('pavatar',d.avatar);}
+      if(d.lang){pLang=d.lang;sv('pLang',pLang);renderPLang();}
       updatePresence();updatePartnerMood();
       document.getElementById('pName').textContent=partnerName;
       document.getElementById('pOrbName').textContent=partnerName;
@@ -801,6 +938,13 @@ function handleData(d){
     case 'ring': showIncomingData(d);break;
     case 'ring_accept': startCallMedia(false);break;
     case 'ring_decline': hideCall();toast(partnerName+' is busy 💔');break;
+    case 'love_letter': recvLoveLetter(d);break;
+    case 'checkin': handleCheckin(d);break;
+    case 'bucket_sync': handleBucketSync(d.list);break;
+    case 'whisper_invite': handleWhisperInvite(d);break;
+    case 'whisper_accept': handleWhisperAccept();break;
+    case 'whisper_end': if(isWhispering){endWhisper();}break;
+    case 'lang_sync': handleLangSync(d);break;
   }
 }
 
@@ -815,10 +959,15 @@ function launchApp(){
   document.getElementById('setSoulKey').textContent=soulKey;
   document.getElementById('setPartnerName').textContent=partnerName||'—';
   buildStars();buildMoods();buildEmoji();initPipDrag();
-  renderHistory();renderPromises();renderCountdowns();renderMemories();
+  renderHistory();renderPromises();renderCountdowns();renderMemories();renderBucket();
   updateStats();updateTogetherDays();loadDailyQ();
   updateMyMood(myMood,false);
   if(partnerMood!==null) updatePartnerMood();
+  // New feature inits
+  document.getElementById('myAv').textContent=myAvatar;
+  renderStreak();
+  buildLangGrid();
+  setTimeout(checkMilestones,1200);
   // Voice button
   const vb=document.getElementById('voiceBtn');
   vb.addEventListener('touchstart',startRec,{passive:false});
@@ -827,8 +976,8 @@ function launchApp(){
   vb.addEventListener('mouseup',stopRec);
   // Ping check
   setInterval(()=>{if(pOnline&&Date.now()-lastPing>35000){pOnline=false;updatePresence()}},5000);
-  // Auto-reconnect
-  if(!connected&&myRole==='b') setTimeout(connectToPeer,1500);
+  // Auto-reconnect (both roles)
+  if(!connected) setTimeout(connectToPeer,1500);
   updatePresence();
 }
 
@@ -908,12 +1057,15 @@ function sendMsg(){
   if(!text)return;
   ci.value='';ci.style.height='';
   const id=msgId();
-  const data={type:'message',id,name:myName,text,timestamp:Date.now(),mine:true,replyTo:replyTarget?{...replyTarget}:null};
+  const dis=disSeconds||undefined;
+  const data={type:'message',id,name:myName,text,timestamp:Date.now(),mine:true,replyTo:replyTarget?{...replyTarget}:null,dis};
   renderMsg(data);
   saveChat(data);
   sendD(data);
   clearReply();
   totalMsgs++;sv('tmsg',totalMsgs);
+  if(dis) scheduleDisappear(id,dis);
+  checkMilestones();
 }
 
 function recvMsg(d){
@@ -927,6 +1079,10 @@ function recvMsg(d){
     b.textContent=unread>9?'9+':unread;b.classList.remove('hidden');
   }
   playChime();
+  if(d.dis){
+    scheduleDisappear(d.id,d.dis);
+    if(msgMap[d.id]){const ts=msgMap[d.id].el.querySelector('.ts');if(ts)ts.innerHTML+='<span class="dis-timer">⏱️'+(d.dis<60?d.dis+'s':Math.floor(d.dis/60)+'m')+'</span>'}
+  }
 }
 
 function renderMsg(d,fromHist=false){
@@ -941,6 +1097,7 @@ function renderMsg(d,fromHist=false){
   if(d.reaction) bbl.innerHTML+=`<div class="react-tag">${d.reaction}</div>`;
   const tsRow=`<span class="ts">${fmtTime(d.timestamp)}${d.mine?'<span class="tick" data-s="sent">✓</span>':''}</span>`;
   bbl.innerHTML+=tsRow;
+  if(d.dis&&d.mine&&!fromHist){const ts=bbl.querySelector('.ts');if(ts)ts.innerHTML+='<span class="dis-timer">⏱️'+(d.dis<60?d.dis+'s':Math.floor(d.dis/60)+'m')+'</span>'}
   bbl.addEventListener('contextmenu',e=>{e.preventDefault();showMsgMenu(d,bbl)});
   bbl.addEventListener('touchstart',longPressStart.bind(null,d,bbl),{passive:true});
   bbl.addEventListener('touchend',longPressEnd);
@@ -1008,7 +1165,7 @@ function handleDelete(d){if(msgMap[d.msgId]) msgMap[d.msgId].el.closest('.mw').r
 function handleReceipt(d){
   if(!msgMap[d.msgId])return;
   const tick=msgMap[d.msgId].el.querySelector('.tick');
-  if(tick){tick.textContent=d.status==='read'?' ✓✓':' ✓✓';tick.setAttribute('data-s',d.status)}
+  if(tick){tick.textContent=' ✓✓';tick.setAttribute('data-s',d.status)}
 }
 
 function markRead(){
@@ -1484,7 +1641,7 @@ function saveName(){
   if(!v)return;myName=v;sv('name',v);
   document.getElementById('myOrbName').textContent=v;
   document.getElementById('setMyName').textContent=v;
-  sendD({type:'hello',name:v,mood:myMood,role:myRole});closeModal();
+  sendD({type:'hello',name:v,mood:myMood,role:myRole,avatar:myAvatar,lang:myLang});closeModal();
 }
 function openPNameModal(){
   openModal(`<div class="mt">Partner Name</div>
@@ -1884,6 +2041,304 @@ if(window.visualViewport){
   });
 }
 
+// ── NEW FEATURE STATE ─────────────────────────────────────
+let myAvatar=ld('avatar','🌟');
+let streakDays=ld('streak',0), streakDate=ld('streakDate',''), pCheckedIn=ld('pCheckin',false);
+let bucket=ld('bucket',[]);
+let myLang=ld('myLang',''), pLang=ld('pLang','');
+let disSeconds=0; // disappearing message timer (0=off)
+let whisperConn=null, whisperStream=null, isWhispering=false;
+const DIS_OPTS=[0,5,30,60,300]; // seconds
+let disIdx=0;
+const LANGS=[
+  {e:'💬',n:'Words of Affirmation'},
+  {e:'⏰',n:'Quality Time'},
+  {e:'🛠️',n:'Acts of Service'},
+  {e:'🤍',n:'Physical Touch'},
+  {e:'🎁',n:'Gifts'}
+];
+let shownMilestones=ld('milestones',[]);
+let disTimers={}; // msgId -> setTimeout id
+
+// ── 1. MESSAGE SEARCH ─────────────────────────────────────
+let searchActive=false;
+function toggleSearch(){
+  searchActive=!searchActive;
+  const bar=document.getElementById('searchBar');
+  bar.classList.toggle('hidden',!searchActive);
+  if(searchActive) document.getElementById('searchInp').focus();
+  else {document.getElementById('searchInp').value='';doSearch('')}
+}
+function closeSearch(){searchActive=false;document.getElementById('searchBar').classList.add('hidden');document.getElementById('searchInp').value='';doSearch('')}
+function doSearch(q){
+  const msgs=document.getElementById('msgs');
+  if(!q){msgs.querySelectorAll('.mw').forEach(el=>el.style.display='');return}
+  const lq=q.toLowerCase();
+  msgs.querySelectorAll('.mw').forEach(mw=>{
+    const txt=mw.querySelector('.msg-text')?.textContent||'';
+    mw.style.display=txt.toLowerCase().includes(lq)?'':'none';
+  });
+}
+
+// ── 2. CUSTOM AVATAR EMOJI ────────────────────────────────
+const AVATAR_OPTS=['🌟','🌙','☀️','🌈','🦋','🌸','🔮','💎','🐉','🦄','🌊','🍀','🔥','⚡','🌺','🎭','🪐','🌙','💫','✨'];
+function openAvatarPicker(){
+  openModal(`<div class="mt">Your Avatar</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.3rem 0">${AVATAR_OPTS.map(e=>`<div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer;border-radius:12px;border:2px solid ${e===myAvatar?'var(--rose)':'transparent'};background:var(--card);transition:all .15s" onclick="pickAvatar('${e}')">${e}</div>`).join('')}</div>
+    <div class="mbtns"><button class="btn btn-g" onclick="closeModal()">Cancel</button></div>`);
+}
+function pickAvatar(e){
+  myAvatar=e;sv('avatar',e);
+  document.getElementById('myAv').textContent=e;
+  sendD({type:'hello',name:myName,mood:myMood,role:myRole,avatar:e});
+  closeModal();
+}
+
+// ── 3. DAILY CHECK-IN STREAK ──────────────────────────────
+function renderStreak(){
+  const today=new Date().toISOString().slice(0,10);
+  const myChecked=streakDate===today;
+  const icon=streakDays>=30?'🔥':streakDays>=7?'🌟':streakDays>=3?'💪':'💗';
+  document.getElementById('streakIcon').textContent=icon;
+  document.getElementById('streakNum').textContent=streakDays;
+  const btn=document.getElementById('checkinBtn');
+  if(myChecked){btn.textContent='Checked in ✓';btn.classList.add('done')}
+  else{btn.textContent='Check In 💗';btn.classList.remove('done')}
+}
+function doCheckin(){
+  const today=new Date().toISOString().slice(0,10);
+  if(streakDate===today){toast('Already checked in today 💗');return}
+  const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  if(streakDate===yesterday) streakDays++;
+  else streakDays=1;
+  streakDate=today;
+  sv('streak',streakDays);sv('streakDate',today);
+  sendD({type:'checkin',date:today});
+  renderStreak();
+  toast('Checked in! Streak: '+streakDays+' days 🔥');
+  if(pCheckedIn) celebrateStreak();
+}
+function handleCheckin(d){
+  const today=new Date().toISOString().slice(0,10);
+  if(d.date===today){pCheckedIn=true;sv('pCheckin',true)}
+  toast((partnerName||'Partner')+' checked in today 💗');
+  const myChecked=streakDate===today;
+  if(myChecked) celebrateStreak();
+}
+function celebrateStreak(){
+  confetti(8);
+  toast('You both checked in! 🔥 '+streakDays+' days!');
+}
+
+// ── 4. LOVE LETTER ────────────────────────────────────────
+function openLoveLetter(){
+  if(!connected){toast('Partner is offline 💔');return}
+  document.getElementById('llFrom').textContent='From '+myName;
+  document.getElementById('llText').value='';
+  document.getElementById('llovl').classList.remove('hidden');
+  setTimeout(()=>document.getElementById('llText').focus(),150);
+}
+function closeLoveLetter(){document.getElementById('llovl').classList.add('hidden')}
+function sendLoveLetter(){
+  const text=document.getElementById('llText').value.trim();
+  if(!text){toast('Write something 💌');return}
+  sendD({type:'love_letter',from:myName,text});
+  closeLoveLetter();
+  toast('Love letter sent 💌');
+}
+function recvLoveLetter(d){
+  document.getElementById('llrecvFrom').textContent='A letter from '+(d.from||partnerName)+' 💌';
+  document.getElementById('llrecvText').textContent=d.text;
+  document.getElementById('llrecv').classList.remove('hidden');
+  playChime();
+}
+
+// ── 5. MILESTONES ─────────────────────────────────────────
+function checkMilestones(){
+  const days=togetherSince?Math.floor((Date.now()-new Date(togetherSince))/86400000):0;
+  const msgs=totalMsgs;
+  const toCheck=[
+    {key:'d30',icon:'🌸',title:'30 Days Together!',sub:'One whole month of us 💕'},
+    {key:'d100',icon:'💫',title:'100 Days Together!',sub:'Unforgettable journey ✨'},
+    {key:'d365',icon:'🎊',title:'One Year Together!',sub:'365 days of magic 🥂'},
+    {key:'m100',icon:'💬',title:'100 Messages!',sub:'So much to say 💗'},
+    {key:'m500',icon:'🔥',title:'500 Messages!',sub:'Unstoppable 🚀'},
+    {key:'m1000',icon:'🎉',title:'1000 Messages!',sub:'You never stop talking 💞'},
+  ];
+  const met=toCheck.filter(m=>{
+    if(shownMilestones.includes(m.key))return false;
+    if(m.key.startsWith('d')){const n=parseInt(m.key.slice(1));return days>=n}
+    else{const n=parseInt(m.key.slice(1));return msgs>=n}
+  });
+  if(met.length){
+    const m=met[0];
+    shownMilestones.push(m.key);sv('milestones',shownMilestones);
+    setTimeout(()=>showMilestone(m.icon,m.title,m.sub),600);
+  }
+}
+function showMilestone(icon,title,sub){
+  document.getElementById('msIcon').textContent=icon;
+  document.getElementById('msTitle').textContent=title;
+  document.getElementById('msSub').textContent=sub;
+  document.getElementById('msOv').classList.remove('hidden');
+  confetti(20);
+}
+function confetti(count){
+  const colors=['#ff6b9d','#c77dff','#ffd166','#72efdd','#ff9f1c'];
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='confetti-piece';
+      const c=colors[Math.floor(Math.random()*colors.length)];
+      const w=6+Math.random()*8, h=8+Math.random()*10;
+      el.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${h}px;background:${c};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s`;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),3500);
+    },i*60);
+  }
+}
+
+// ── 6. BUCKET LIST ────────────────────────────────────────
+function openBucketModal(){
+  openModal(`<div class="mt">🪣 Add to Bucket List</div>
+    <div class="mf"><label class="ml">Something to do together</label><input id="bucketInput" type="text" placeholder="e.g. Watch a sunset together" autocomplete="off"></div>
+    <div class="mbtns"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="addBucket()">Add ✨</button></div>`);
+  setTimeout(()=>document.getElementById('bucketInput')?.focus(),100);
+}
+function addBucket(){
+  const t=document.getElementById('bucketInput')?.value.trim();
+  if(!t){toast('Write something first 🌍');return}
+  bucket.push({id:'b'+Date.now(),text:t,done:false});
+  sv('bucket',bucket);sendD({type:'bucket_sync',list:bucket});renderBucket();closeModal();
+}
+function toggleBucket(id){
+  const b=bucket.find(x=>x.id===id);
+  if(b){b.done=!b.done;sv('bucket',bucket);sendD({type:'bucket_sync',list:bucket});renderBucket()}
+}
+function deleteBucket(id){bucket=bucket.filter(x=>x.id!==id);sv('bucket',bucket);sendD({type:'bucket_sync',list:bucket});renderBucket()}
+function handleBucketSync(list){bucket=list;sv('bucket',bucket);renderBucket()}
+function renderBucket(){
+  const el=document.getElementById('bucketList');
+  if(!bucket.length){el.innerHTML='<div class="nop2">Things to do together 🌍</div>';return}
+  el.innerHTML=bucket.map(b=>`<div class="pi ${b.done?'kept':''}">
+    <button class="pck" onclick="toggleBucket('${b.id}')">${b.done?'✓':''}</button>
+    <span class="ptxt">${esc(b.text)}</span>
+    <button class="pdel" onclick="deleteBucket('${b.id}')">✕</button>
+  </div>`).join('');
+}
+
+// ── 7. PHOTO BOOTH ────────────────────────────────────────
+function photoBoothSnap(){
+  const vidEl=document.getElementById('remV').srcObject?document.getElementById('remV'):document.getElementById('locV');
+  if(!vidEl?.srcObject){toast('No video to capture');return}
+  const canvas=document.createElement('canvas');
+  canvas.width=vidEl.videoWidth||640;canvas.height=vidEl.videoHeight||480;
+  canvas.getContext('2d').drawImage(vidEl,0,0);
+  const dataUrl=canvas.toDataURL('image/jpeg',0.85);
+  const date=new Date().toLocaleDateString();
+  memories.push({id:'m'+Date.now(),title:'Call Photo – '+date,date:new Date().toISOString().slice(0,10),photo:dataUrl});
+  sv('mems',memories);renderMemories();updateStats();
+  toast('Photo saved to Memories 📸');
+  confetti(6);
+}
+
+// ── 8. WHISPER ROOM ──────────────────────────────────────
+function toggleWhisper(){
+  if(isWhispering){endWhisper();return}
+  if(!connected){toast('Partner is offline 💔');return}
+  sendD({type:'whisper_invite',from:myName});
+  toast('Whisper invite sent 🤫');
+}
+function handleWhisperInvite(d){
+  if(confirm((d.from||partnerName)+' wants to start a whisper room 🤫\nAccept?')){
+    sendD({type:'whisper_accept'});
+    startWhisper(false);
+  }
+}
+function handleWhisperAccept(){startWhisper(true)}
+async function startWhisper(isCaller){
+  try{
+    whisperStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    if(isCaller){
+      const wc=peer.call(theirPeerId()+'w',whisperStream,{metadata:{whisper:true}});
+      wireWhisper(wc);
+    }
+    isWhispering=true;
+    document.getElementById('whisperInd').classList.remove('hidden');
+    document.getElementById('whisperBtn').querySelector('.ai').textContent='🔴';
+    document.getElementById('whisperBtn').querySelector('.al').textContent='End Whisper';
+    toast('Whisper room open 🤫');
+  }catch(e){toast('Mic access denied')}
+}
+function wireWhisper(wc){
+  whisperConn=wc;
+  wc.on('stream',s=>{
+    const au=new Audio();au.srcObject=s;au.volume=0.7;
+    au.play().catch(()=>{});
+    au.id='whisperAudio';document.body.appendChild(au);
+  });
+  wc.on('close',()=>{isWhispering=false;document.getElementById('whisperInd').classList.add('hidden')});
+}
+function endWhisper(){
+  whisperConn?.close();
+  whisperStream?.getTracks().forEach(t=>t.stop());
+  whisperStream=null;isWhispering=false;
+  document.getElementById('whisperInd').classList.add('hidden');
+  document.getElementById('whisperAudio')?.remove();
+  document.getElementById('whisperBtn').querySelector('.ai').textContent='🤫';
+  document.getElementById('whisperBtn').querySelector('.al').textContent='Whisper';
+  sendD({type:'whisper_end'});
+  toast('Whisper ended');
+}
+
+// ── 9. LOVE LANGUAGE ─────────────────────────────────────
+function buildLangGrid(){
+  const g=document.getElementById('myLangGrid');
+  if(!g)return;
+  g.innerHTML=LANGS.map(l=>`<div class="llg-item ${myLang===l.n?'sel':''}" onclick="pickLang('${l.n}')">${l.e} ${l.n}</div>`).join('');
+  renderPLang();
+}
+function pickLang(n){
+  myLang=n;sv('myLang',n);
+  sendD({type:'lang_sync',lang:n});
+  buildLangGrid();
+  toast('Love language set 💞');
+}
+function handleLangSync(d){
+  pLang=d.lang;sv('pLang',pLang);
+  renderPLang();
+}
+function renderPLang(){
+  const el=document.getElementById('pLangRow');
+  if(!el)return;
+  if(pLang){const l=LANGS.find(x=>x.n===pLang);el.innerHTML=(partnerName||'Partner')+'\'s love language: '+(l?l.e+' '+l.n:pLang)}
+  else el.innerHTML='';
+}
+
+// ── 10. DISAPPEARING MESSAGES ─────────────────────────────
+function cycleDis(){
+  disIdx=(disIdx+1)%DIS_OPTS.length;
+  disSeconds=DIS_OPTS[disIdx];
+  const btn=document.getElementById('disMode');
+  if(!disSeconds){btn.textContent='⏱️ Off';btn.classList.add('off')}
+  else{
+    const lbl=disSeconds<60?disSeconds+'s':Math.floor(disSeconds/60)+'m';
+    btn.textContent='⏱️ '+lbl;btn.classList.remove('off');
+  }
+}
+function scheduleDisappear(id, secs){
+  if(!secs)return;
+  disTimers[id]=setTimeout(()=>{
+    if(msgMap[id]) msgMap[id].el.closest('.mw')?.remove();
+    delete disTimers[id];
+  },secs*1000);
+}
+
+// ── SERVICE WORKER ────────────────────────────────────────
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+
 // ── BOOT ──────────────────────────────────────────────────
 if(soulKey&&myRole&&myName){
   launchApp();initPeer();
@@ -1893,6 +2348,8 @@ if(soulKey&&myRole&&myName){
 
 // Render song and together on boot
 renderSong();
+// Show pAv from stored (if already paired)
+if(ld('pavatar',null)) document.getElementById('pAv').textContent=ld('pavatar','🌙');
 </script>
 </body>
 </html>
